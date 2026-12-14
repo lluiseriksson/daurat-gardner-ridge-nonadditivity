@@ -1,0 +1,10 @@
+import DauratGardner.Basic
+
+#print axioms DauratGardner.switching_obstruction
+#print axioms DauratGardner.daurat_gardner_square_nonadditive
+#print axioms DauratGardner.daurat_gardner_l8_nonadditive
+#print axioms DauratGardner.infinite_family_nonadditive
+#print axioms DauratGardner.aligned_square_0_additive
+#print axioms DauratGardner.aligned_square_45_additive
+#print axioms DauratGardner.aligned_square_v34_additive
+#print axioms DauratGardner.disk_additive

@@ -1,0 +1,7 @@
+name = "DauratGardner"
+version = "0.1.0"
+defaultTargets = ["DauratGardner"]
+
+[[lean_lib]]
+name = "DauratGardner"
+moreLeanArgs = ["-DwarningAsError=true"]
