@@ -28,7 +28,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 
 \title{Refutation of Daurat and Gardner's Ridge-Function Representation Problem\\
-and Two-Sided Quantitative Non-Additivity of Planar Convex Bodies}
+and Quantitative Non-Additivity of Planar Convex Bodies}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -36,9 +36,9 @@ and Two-Sided Quantitative Non-Additivity of Planar Convex Bodies}
 \maketitle
 
 \begin{abstract}
-Problem 1.46 of A.~Daurat and R.~J.~Gardner in the American Institute of Mathematics problem list \emph{Fourier Analytic Methods in Convex Geometry} asks whether every planar convex body $K \subset \R^2$ can be represented as the nonnegative superlevel set $K = \{x \in \R^2 : \sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0\}$ of four ridge functions along the four Gardner and McMullen uniqueness directions $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$. We refute this problem completely, explain the structural algebraic barriers that concealed the obstruction, and establish two-sided quantitative non-additivity bounds across an infinite family of cross-ratios.
+Problem 1.46 of A.~Daurat and R.~J.~Gardner in the American Institute of Mathematics problem list \emph{Fourier Analytic Methods in Convex Geometry} asks whether every planar convex body $K \subset \R^2$ can be represented as the nonnegative superlevel set $K = \{x \in \R^2 : \sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0\}$ of four ridge functions along the four Gardner and McMullen uniqueness directions $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$. We refute this problem completely, analyze the structural algebraic barriers behind the obstruction, and establish quantitative non-additivity bounds across an infinite family of cross-ratios.
 
-First, we construct an explicit balanced $8+8$ integer switching pair $(A, B) \subset \Z^2$ whose projections along every direction in $V_4$ coincide as multisets while satisfying $\max(|4x+y|, |-x+4y|) = 17$ on $A$ and $19$ on $B$. By dilation invariance, this rules out any ridge-function representation of the rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$, of every smooth real-analytic strictly convex rotated $L_{2r}$ ball $\{(4x+y)^{2r} + (-x+4y)^{2r} \le C\}$ with integer $r \ge 4$ and arbitrary radius $C > 0$, and of the finite convex lattice set $K_0 \cap \Z^2$, even for arbitrary (not necessarily measurable) functions $f_1, \dots, f_4 : \R \to \R$. Second, we establish three structural barriers explaining why this counterexample was missed by earlier experiments: every $m$-direction balanced signed measure annihilates all bivariate polynomials of degree at most $m - 1$ (ruling out ellipses and cubic level sets for $m = 4$), no $90^\circ$-symmetric $4+4$ switching pair exists for $V(t) = \{(1,0),(0,1),(t,1),(-1,t)\}$ whenever $t > 1$ (making $8+8$ strictly minimal among $90^\circ$-symmetric switchings and matching the $16$-term cardinality of the minimal non-convex ghost $D_{V_4}$), and the bivariate generating polynomial factors as $P = (x-1)(y-1)(y^2-x)(x^2y-1)Q$ with a $24$-term hollow-loop $\{0,1\}$-quotient $Q$. Third, via pairwise-disjoint translation averaging, we prove a scale-invariant quantitative $L^1$ lower bound $\Leb(K_0 \triangle E)/\Leb(K_0) \ge 1/324$ over all measurable $V_4$-additive sets $E$, construct an explicit measurable set $E_0 \neq K_0$ sharing all four parallel X-rays with $K_0$, and use a smooth ghost $g \in C_c^\infty(\R^2) \cap \ker X_{V_4}$ to refute locally integrable weak $L^1$ representations via Fubini's theorem. Fourth, we generalize the construction to an explicit $(2k_1+2k_2) + (2k_1+2k_2)$ rectangular zigzag family covering every four-direction set with ordered cross-ratio $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$, yielding the angular continuum $\phi \in (0, \arctan(1/2))$ of non-$V_4$-additive rotated squares, the exact sharp $L_{2r}$ separation threshold, an infinite $4k+4k$ integer family for $\chi = 1 + k^2$, and exact two-sided $L^1$ bounds $\tau^4 \le \inf_E \Leb(S(\phi^*) \triangle E)/\Leb(S(\phi^*)) \le \tau/(\tau+2)$ where $\tau = \sqrt{\chi} - \sqrt{\chi-1}$ (giving $161 - 72\sqrt{5} \le \inf \le 1 - 2/\sqrt{5}$ for $V_4$). Finally, we lift the obstruction to $\R^d$ ($d \ge 2$), contrast it with explicit positive representations, and provide machine-checked verification in Python (AST zero-float and 60-digit checks) and Lean 4.36.0 (\texttt{Init}-only).
+First, we construct an explicit balanced $8+8$ integer switching pair $(A, B) \subset \Z^2$ whose projections along every direction in $V_4$ coincide as multisets while satisfying $\max(|4x+y|, |-x+4y|) = 17$ on $A$ and $19$ on $B$. By dilation invariance, this rules out any ridge-function representation of the rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$, of every smooth real-analytic strictly convex rotated $L_{2r}$ ball $\{(4x+y)^{2r} + (-x+4y)^{2r} \le C\}$ with integer $r \ge 4$ and arbitrary radius $C > 0$, and of the finite convex lattice set $K_0 \cap \Z^2$, even for arbitrary (not necessarily measurable) functions $f_1, \dots, f_4 : \R \to \R$. Second, we establish three structural barriers: every $m$-direction balanced signed measure annihilates all bivariate polynomials of degree at most $m - 1$ (ruling out ellipses and cubic level sets for $m = 4$), no disjoint $90^\circ$-symmetric switching pair of size strictly smaller than $8+8$ exists for $V(t) = \{(1,0),(0,1),(t,1),(-1,t)\}$ whenever $t > 1$ (making $8+8$ minimal among $90^\circ$-symmetric switchings), and the shifted bivariate generating polynomial factors as $P = (x-1)(y-1)(y^2-x)(x^2y-1)Q$ with a $24$-term hollow-loop $\{0,1\}$-quotient $Q$. Third, via pairwise-disjoint translation averaging, we prove a scale-invariant quantitative $L^1$ lower bound $\Leb(K_0 \triangle E)/\Leb(K_0) \ge 1/324$ over all measurable $V_4$-additive sets $E$, construct an explicit measurable set $E_0 \neq K_0$ sharing all four parallel X-rays with $K_0$, and use a smooth ghost $g \in C_c^\infty(\R^2) \cap \ker X_{V_4}$ to refute locally integrable weak $L^1$ representations via Fubini's theorem. Fourth, we generalize the construction to an explicit $(2k_1+2k_2) + (2k_1+2k_2)$ rectangular zigzag family covering every four-direction set with ordered cross-ratio $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$, yielding the angular continuum $\phi \in (0, \arctan(1/2))$ of non-$V_4$-additive rotated squares, the exact necessary and sufficient $L_{2r}$ separation threshold for the switching pair, an infinite $4k+4k$ integer family for $\chi = 1 + k^2$, and quantitative lower and octagon upper $L^1$ bounds $\tau^4 \le \inf_E \Leb(S(\phi^*) \triangle E)/\Leb(S(\phi^*)) \le \tau/(\tau+2)$ on the bisector square $S(\phi^*)$ where $\tau = \sqrt{\chi} - \sqrt{\chi-1}$ (giving $161 - 72\sqrt{5} \le \inf \le 1 - 2/\sqrt{5}$ for $V_4$, improving the $K_0$ lower bound $1/324$). Finally, we lift the obstruction to $\R^d$ ($d \ge 2$), contrast it with explicit positive representations, and provide machine-checked verification in Python (AST zero-float and 60-digit checks) and Lean 4.36.0 (\texttt{Init}-only).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -99,7 +99,7 @@ The next theorem explains algebraically why $8+8$ points and quartic or higher b
 \int_{\R^2} p(x, y)\, d\mu(x, y) = 0.
 \]
 In particular, for $m = 4$, no quadratic (ellipse) or cubic polynomial level set can separate a $V$-balanced switching pair. On $(A, B)$ of Theorem~\ref{thm:main1}, all ten monomial moments of degree at most $3$ vanish identically, while the quartic moment strictly separates in average: $\sum_{b \in B}(u(b)^4 + v(b)^4) = 1{,}085{,}196 > 1{,}002{,}252 = \sum_{a \in A}(u(a)^4 + v(a)^4)$.
-\item[(b)] \emph{Exact $90^\circ$-symmetric minimality:} Let $V(t) = \{(1,0), (0,1), (t,1), (-1,t)\}$ with $t > 1$ (equivalently $\chi = 1 + t^2 > 2$). There does not exist any disjoint $4+4$ $V(t)$-balanced switching pair $(A_4, B_4) \subset \R^2$ in which both $A_4$ and $B_4$ are invariant under $90^\circ$ rotation. (By contrast, at $t = 1$, $\chi = 2$, the regular octagon yields a disjoint $4+4$ pair.) Consequently, the $8+8$ pair of Theorem~\ref{thm:main1} has the minimum possible cardinality among all $90^\circ$-symmetric switching pairs for $V_4$, and matches the $16$-term support cardinality of the minimal non-convex integer ghost $D_{V_4}(x,y) = (x-1)(y-1)(y^2-x)(x^2y-1)$.
+\item[(b)] \emph{Exact $90^\circ$-symmetric minimality:} Let $V(t) = \{(1,0), (0,1), (t,1), (-1,t)\}$ with $t > 1$ (equivalently $\chi = 1 + t^2 > 2$). There does not exist any nonempty disjoint $V(t)$-balanced switching pair $(A_0, B_0) \subset \R^2$ of cardinality $|A_0| = |B_0| < 8$ in which both $A_0$ and $B_0$ are invariant under $90^\circ$ rotation about the origin. (By contrast, at $t = 1$, $\chi = 2$, the regular octagon yields a disjoint $4+4$ pair.) Consequently, the $8+8$ pair of Theorem~\ref{thm:main1} achieves the minimum possible cardinality among all $90^\circ$-symmetric switching pairs for $V_4$, matching the $16$-term support size of the elementary product ghost $D_{V_4}(x,y) = (x-1)(y-1)(y^2-x)(x^2y-1)$.
 \end{enumerate}
 \end{theorem}
 
@@ -154,11 +154,11 @@ together with an explicit measurable set $E^* \neq K^*$ sharing all four X-rays 
 1/\max(k_1, k_2) & \text{if both } k_1, k_2 \text{ are even}.
 \end{cases}
 \]
-\item[(c)] \emph{Exact two-sided $L^1$ sandwich for $k_1 = k_2 = k$:} When $k_1 = k_2 = k \in \N$ ($\chi = 1 + k^2$), $K^*$ is a rotated square $S(\phi^*)$ and the explicit $V(k)$-additive octagon $E_{\mathrm{oct}} = \{\max(|u|, |v|) + \tau \min(|u|, |v|) \le 2(\tau + 1)/(\tau + 2)\}$ gives the matching upper bound
+\item[(c)] \emph{Quantitative lower and octagon upper $L^1$ bounds for $k_1 = k_2 = k$:} When $k_1 = k_2 = k \in \N$ ($\chi = 1 + k^2$), $K^*$ is a rotated square $S(\phi^*)$ and the explicit $V(k)$-additive octagon $E_{\mathrm{oct}} = \{\max(|u|, |v|) + \tau \min(|u|, |v|) \le 2(\tau + 1)/(\tau + 2)\}$ gives the upper bound
 \[
 \tau^4 \le \inf_{E \text{ measurable } V(k)\text{-additive}} \frac{\Leb(S(\phi^*) \triangle E)}{\Leb(S(\phi^*))} \le \frac{\tau}{\tau + 2},
 \]
-where $\tau/(\tau + 2)$ is the exact minimum among all $90^\circ$-symmetric $V(k)$-additive octagons. For $V_4$ ($\chi = 5$, $\tau = \sqrt{5} - 2$), this yields
+where $\tau/(\tau + 2)$ is the unique minimum within the one-parameter $D_4$-symmetric octagon family $\{E_R : R \in [1, 1 + \tau]\}$. For $V_4$ ($\chi = 5$, $\tau = \sqrt{5} - 2$), this yields
 \[
 161 - 72\sqrt{5} \approx 0.003106 \le \inf_{E \text{ measurable } V_4\text{-additive}} \frac{\Leb(S(\phi^*) \triangle E)}{\Leb(S(\phi^*))} \le 1 - \frac{2}{\sqrt{5}} \approx 0.105573.
 \]
@@ -199,7 +199,7 @@ Let $V_4$ be given by~\eqref{eq:V4}.
 
 \section{Switching Obstruction, Proof of Theorem~\texorpdfstring{\ref{thm:main1}}{1}, and Structural Barriers}
 
-We first record the algebraic switching obstruction over any ordered additive commutative group $(G, +, 0, \le)$, requiring no measurability, continuity, or boundedness of the ridge functions.
+We first record the classical weakly-bad-configuration switching obstruction~\cite{FLRS1990,FLRS1991} formulated over any ordered additive commutative group $(G, +, 0, \le)$, requiring no measurability, continuity, or boundedness of the ridge functions.
 
 \begin{lemma}[Abstract switching obstruction]\label{lem:switching}
 Let $V = \{v_1, \dots, v_m\} \subset \R^d \setminus \{0\}$ and let $(G, +, 0, \le)$ be an ordered additive commutative group (for example, $G = \R$). Suppose $A, B \subset \R^d$ are nonempty finite multisets of equal cardinality such that for every $j \in \{1, \dots, m\}$, the projection multisets
@@ -304,17 +304,17 @@ For part~(a), let $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$ consist
 \]
 Hence every homogeneous polynomial $p$ of degree $d \le m - 1$ is a linear combination $p(x,y) = \sum_{j=1}^{d+1} c_j \langle (x,y), v_j \rangle^d$. Because $X_{v_j^\perp}(\mu) = 0$, the pushforward of $\mu$ under $(x,y) \mapsto \langle (x,y), v_j \rangle$ is the zero measure, so $\int \langle (x,y), v_j \rangle^d\, d\mu = 0$ for each $j$, giving $\int p\, d\mu = 0$. On $(A, B)$ of Theorem~\ref{thm:main1}, direct summation confirms all ten moments $\sum_A x^a y^b = \sum_B x^a y^b$ for $a + b \le 3$, whereas $\sum_{a \in A}(u(a)^4 + v(a)^4) = 4(2 \cdot 17^4) + 4(17^4) = 12 \cdot 17^4 = 1{,}002{,}252$ and $\sum_{b \in B}(u(b)^4 + v(b)^4) = 4(19^4 + 9^4) + 4(19^4 + 8^4) = 1{,}085{,}196$.
 
-For part~(b), suppose $(A_4, B_4) \subset \R^2$ is a $V(t)$-balanced $4+4$ switching pair with $A_4 \cap B_4 = \emptyset$ in which both $A_4$ and $B_4$ are invariant under the $90^\circ$ rotation $R(x,y) = (-y, x)$. Since $|A_4| = |B_4| = 4$ and $0 \notin A_4 \cap B_4$, each set is a single $90^\circ$ orbit: $A_4 = \{\pm(x, y), \pm(-y, x)\}$ and $B_4 = \{\pm(x', y'), \pm(-y', x')\}$ for some nonzero $(x, y), (x', y') \in \R^2$. Equality of projections along $v_1 = (1,0)$ gives $\{\pm x, \pm y\} = \{\pm x', \pm y'\}$. Replacing $(x', y')$ by a $90^\circ$ rotation of itself if needed, we have either $(x', y') = (x, y)$ (contradicting $A_4 \cap B_4 = \emptyset$) or $(x', y') = (x, -y)$. In the latter case, the projections along $v_3 = (t, 1)$ are
+For part~(b), suppose $(A_0, B_0) \subset \R^2$ is a nonempty disjoint $V(t)$-balanced switching pair with $|A_0| = |B_0| < 8$ in which both $A_0$ and $B_0$ are invariant under the $90^\circ$ rotation $R(x,y) = (-y, x)$. Every $R$-orbit has size $1$ (the origin $\{0\}$) or $4$ (a nonzero orbit $\{\pm(x,y), \pm(-y,x)\}$). Hence $|A_0| = |B_0| \in \{1, 4, 5\}$. Since $A_0 \cap B_0 = \emptyset$, the origin can belong to at most one of $A_0$ and $B_0$, so $|A_0| = |B_0|$ cannot be $1$ or $5$ (both sets would have to contain $0$, contradicting disjointness). Thus $|A_0| = |B_0| = 4$ and neither set contains $0$, so each is a single nonzero $90^\circ$ orbit: $A_0 = \{\pm(x, y), \pm(-y, x)\}$ and $B_0 = \{\pm(x', y'), \pm(-y', x')\}$. Equality of projections along $v_1 = (1,0)$ gives $\{\pm x, \pm y\} = \{\pm x', \pm y'\}$. Replacing $(x', y')$ by a $90^\circ$ rotation of itself if needed, we have either $(x', y') = (x, y)$ (contradicting $A_0 \cap B_0 = \emptyset$) or $(x', y') = (x, -y)$. In the latter case, the projections along $v_3 = (t, 1)$ are
 \[
-\langle A_4, v_3 \rangle = \{\pm(tx + y),\; \pm(-ty + x)\}, \qquad
-\langle B_4, v_3 \rangle = \{\pm(tx - y),\; \pm(ty + x)\}.
+\langle A_0, v_3 \rangle = \{\pm(tx + y),\; \pm(-ty + x)\}, \qquad
+\langle B_0, v_3 \rangle = \{\pm(tx - y),\; \pm(ty + x)\}.
 \]
 Equality of these multisets forces either $(tx + y)^2 = (tx - y)^2$ or $(tx + y)^2 = (x + ty)^2$. Using the exact identities
 \[
 (tx + y)^2 - (tx - y)^2 = 4 t x y, \qquad
 (tx + y)^2 - (x + ty)^2 = (t^2 - 1)(x^2 - y^2),
 \]
-and the hypothesis $t > 1$, we deduce $x = 0$, $y = 0$, $x = y$, or $x = -y$. In all four cases, the orbit $A_4 = \{\pm(x,y), \pm(-y,x)\}$ is reflection-invariant, so $B_4 = A_4$, contradicting disjointness. Finally, expanding $D_{V_4}(x,y) = (x-1)(y-1)(y^2-x)(x^2 y - 1)$ directly yields exactly $8$ monomials with coefficient $+1$ and $8$ monomials with coefficient $-1$.
+and the hypothesis $t > 1$, we deduce $x = 0$, $y = 0$, $x = y$, or $x = -y$. In all four cases, the orbit $A_0 = \{\pm(x,y), \pm(-y,x)\}$ is reflection-invariant, so $B_0 = A_0$, contradicting disjointness. Finally, expanding $D_{V_4}(x,y) = (x-1)(y-1)(y^2-x)(x^2 y - 1)$ directly yields exactly $8$ monomials with coefficient $+1$ and $8$ monomials with coefficient $-1$.
 \end{proof}
 
 \section{Quantitative \texorpdfstring{$L^1$}{L1} Deficit, Measurable Non-Uniqueness, and \texorpdfstring{$C_c^\infty$}{Smooth} Ghosts}
@@ -476,7 +476,7 @@ This strictly convex quadratic in $R$ has derivative $\frac{2}{\tau(1+\tau)}[(2+
 \[
 \frac{\Leb(S(\phi^*) \triangle E_{R_{\mathrm{opt}}})}{\Leb(S(\phi^*))} = \frac{\tau}{\tau + 2}.
 \]
-At $\chi = 5$ ($\tau = \sqrt{5} - 2$), $\tau/(\tau + 2) = (\sqrt{5} - 2)/\sqrt{5} = 1 - 2/\sqrt{5}$, proving part~(c). (Smooth non-polygonal $V_4$-additive sets can tighten the upper bound slightly further: numerical evaluation of $\{|x|^8 + |y|^8 + 5^{-4}(|2x+y|^8 + |-x+2y|^8) \le C\}$ yields relative error $\approx 0.0945$.)
+At $\chi = 5$ ($\tau = \sqrt{5} - 2$), $\tau/(\tau + 2) = (\sqrt{5} - 2)/\sqrt{5} = 1 - 2/\sqrt{5}$, proving part~(c).
 
 \paragraph{Step 5: Infinite integer lattice specialization ($k_1 = k_2 = k$, $s = k$).}
 Setting $k_1 = k_2 = k \in \N$, $s = k$, and multiplying every point of $A_{k,k}(k), B_{k,k}(k)$ by $2/\sqrt{k}$ produces the integer coordinates
@@ -524,9 +524,9 @@ For $K_0 \times [-1,1]^{d-2}$, take $\widetilde{\Omega} = \Omega_1 \times (-1,1)
 For $K_d$, set $\varepsilon = 1/8$, $\Omega_{1/8} = \{(t_1, t_2) : \max(|4t_1+t_2|, |-t_1+4t_2|) < 1/8\}$ (area $1/272$), and $\widehat{\Omega}_d = \Omega_{1/8} \times (-\eta_d, \eta_d)^{d-2}$ (with $\widehat{\Omega}_2 = \Omega_{1/8}$). Exact rational arithmetic gives
 \begin{align*}
 2\left(17 + \frac{1}{8}\right)^8 = 2 \cdot \frac{137^8}{8^8}
-&= \frac{248{,}195{,}780{,}012{,}453{,}562}{16{,}777{,}216} < 14{,}793{,}626{,}067, \\
+&= \frac{248{,}195{,}859{,}935{,}360{,}642}{16{,}777{,}216} < 14{,}793{,}626{,}067, \\
 \left(19 - \frac{1}{8}\right)^8 + \left(8 - \frac{1}{8}\right)^8 = \frac{151^8 + 63^8}{8^8}
-&= \frac{270{,}529{,}127{,}518{,}079{,}426}{16{,}777{,}216} > 16{,}124{,}796{,}504,
+&= \frac{270{,}529{,}193{,}907{,}398{,}722}{16{,}777{,}216} > 16{,}124{,}796{,}504,
 \end{align*}
 leaving inner margin $15 \cdot 10^9 - 2(17 + 1/8)^8 > 2 \cdot 10^8$. For $a \in \widetilde{A}$ and $t \in \widehat{\Omega}_d$, $(d-2)\eta_d^8 = 2 \cdot 10^8$ (for $d \ge 3$) gives $\widetilde{A} + \widehat{\Omega}_d \subset K_d$; for $b \in \widetilde{B}$ and $t \in \widehat{\Omega}_d$, dropping $\sum_{j=3}^d t_j^8 \ge 0$ gives $(\widetilde{B} + \widehat{\Omega}_d) \cap K_d = \emptyset$. Since $2\varepsilon = 1/4 < 8$, the sixteen translates $p + \widehat{\Omega}_d$ are pairwise disjoint, and Lemma~\ref{lem:transavg} yields $\Vol_d(K_d \triangle E) \ge \frac{1}{272}(2\eta_d)^{d-2}$.
 \end{proof}

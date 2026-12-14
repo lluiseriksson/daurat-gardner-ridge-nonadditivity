@@ -214,8 +214,16 @@ def verify_two_sided_l1_and_margins() -> None:
 
     # 2. Exact rational L_8 translation margin eps = 1/8 for R^d (d >= 2)
     eps = Fraction(1, 8)
-    a_max = 2 * (Fraction(17) + eps) ** 8
-    b_min = (Fraction(19) - eps) ** 8 + (Fraction(8) - eps) ** 8
+    num_a = 2 * (137 ** 8)
+    num_b = (151 ** 8) + (63 ** 8)
+    den = 8 ** 8
+    assert num_a == 248_195_859_935_360_642
+    assert num_b == 270_529_193_907_398_722
+    assert den == 16_777_216
+    a_max = Fraction(num_a, den)
+    b_min = Fraction(num_b, den)
+    assert a_max == 2 * (Fraction(17) + eps) ** 8
+    assert b_min == (Fraction(19) - eps) ** 8 + (Fraction(8) - eps) ** 8
     c4 = Fraction(15_000_000_000)
     assert c4 - a_max > Fraction(200_000_000)
     assert b_min - c4 > Fraction(1_000_000_000)
