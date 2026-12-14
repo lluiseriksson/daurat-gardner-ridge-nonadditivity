@@ -8,3 +8,5 @@ import DauratGardner.Basic
 #print axioms DauratGardner.aligned_square_45_additive
 #print axioms DauratGardner.aligned_square_v34_additive
 #print axioms DauratGardner.disk_additive
+#print axioms DauratGardner.no_90deg_4plus4_switching
+#print axioms DauratGardner.moment_vanishing_deg3_dg

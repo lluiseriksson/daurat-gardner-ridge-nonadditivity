@@ -1,4 +1,4 @@
-"""50-digit high-precision mpmath verification for Daurat-Gardner Problem 1.46."""
+"""60-digit high-precision mpmath verification for Daurat-Gardner Problem 1.46."""
 
 from __future__ import annotations
 
@@ -37,11 +37,15 @@ def main() -> None:
         assert rho_alg > 1
         assert rho_alg <= rho_opt + mp.mpf("1e-50")
 
-    # 3. Verify optimal relative L^1 deficit at chi = 5: (sqrt(5) - 2)^4 = 161 - 72*sqrt(5)
-    rel_opt = mp.power(mp.sqrt(5) - 2, 4)
-    rel_exact = 161 - 72 * mp.sqrt(5)
-    assert abs(rel_opt - rel_exact) < mp.mpf("1e-50")
-    assert rel_opt > mp.mpf(1) / 324
+    # 3. Verify two-sided L^1 bounds at chi = 5: lower = 161 - 72*sqrt(5), upper = 1 - 2/sqrt(5)
+    tau5 = mp.sqrt(5) - 2
+    rel_lo = mp.power(tau5, 4)
+    rel_lo_exact = 161 - 72 * mp.sqrt(5)
+    rel_hi = tau5 / (tau5 + 2)
+    rel_hi_exact = 1 - 2 / mp.sqrt(5)
+    assert abs(rel_lo - rel_lo_exact) < mp.mpf("1e-50")
+    assert abs(rel_hi - rel_hi_exact) < mp.mpf("1e-50")
+    assert mp.mpf(1) / 324 < rel_lo < rel_hi
 
     # 4. Verify universal (k1, k2) family across chi in {2, 3, 4, 5, 6, 7, 10, 17, 26}
     for k1, k2 in [(1, 1), (1, 2), (1, 3), (2, 2), (1, 4), (1, 5), (2, 3), (3, 3), (4, 4), (5, 5)]:
@@ -53,11 +57,14 @@ def main() -> None:
         assert abs(rho_star - rho_check) < mp.mpf("1e-50")
         assert rho_star - 1 < mp.mpf(1) / (2 * k1 * k2)
         assert mp.mpf(1) / (2 * k1 * k2) < min(mp.mpf(1) / k1, mp.mpf(1) / k2)
-        l1_ratio = mp.power((rho_star - 1) / (rho_star + 1), 2)
-        l1_closed = mp.power(mp.sqrt(chi) - mp.sqrt(chi - 1), 4)
-        assert abs(l1_ratio - l1_closed) < mp.mpf("1e-50")
+        tau = mp.sqrt(chi) - mp.sqrt(chi - 1)
+        l1_lo = mp.power((rho_star - 1) / (rho_star + 1), 2)
+        l1_hi = tau / (tau + 2)
+        assert abs(l1_lo - mp.power(tau, 4)) < mp.mpf("1e-50")
+        assert l1_lo < l1_hi
+        delta = mp.mpf(0) if (k1 % 2 == 1 or k2 % 2 == 1) else mp.mpf(1) / max(k1, k2)
         r_min = int(mp.floor(mp.log(2) / mp.log(chi / (chi - 1)))) + 1
-        assert mp.power(rho_star, 2 * r_min) > 2
+        assert mp.power(rho_star, 2 * r_min) + mp.power(delta, 2 * r_min) > 2
 
     print("HP_ALL_PASS")
 

@@ -57,7 +57,7 @@ jobs:
           print(out)
           allowed = {"propext", "Quot.sound"}
           lines = [ln for ln in out.splitlines() if "depends on axioms:" in ln]
-          assert len(lines) == 8, f"Expected 8 audited theorems, got {len(lines)}"
+          assert len(lines) == 10, f"Expected 10 audited theorems, got {len(lines)}"
           for ln in lines:
               m = re.search(r"\[([^\]]*)\]", ln)
               assert m is not None, f"Could not parse axioms line: {ln}"

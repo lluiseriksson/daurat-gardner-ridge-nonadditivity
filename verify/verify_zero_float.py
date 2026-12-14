@@ -91,7 +91,6 @@ def verify_theorem1_dg_pair() -> None:
     all_pts = list(A_DG) + list(B_DG)
     assert len(set(all_pts)) == 16, "All 16 points must be pairwise distinct."
 
-    # 1. Exact projection bijection along all four directions in V_4
     expected_projs = (
         [-5, -4, -3, -1, 1, 3, 4, 5],
         [-5, -4, -3, -1, 1, 3, 4, 5],
@@ -103,18 +102,17 @@ def verify_theorem1_dg_pair() -> None:
         proj_b = sorted(vx * x + vy * y for x, y in B_DG)
         assert proj_a == proj_b == exp, f"Projection mismatch for {(vx, vy)}"
 
-    # 2. Exact rotated-square separation: 17 on A, 19 on B (threshold 18)
     for pt in A_DG:
         assert square_norm_dg(pt) == 17
     for pt in B_DG:
         assert square_norm_dg(pt) == 19
 
-    # 3. Exact L_{2r} separation for r = 4 (and check r = 3 fails as sharp threshold)
+    # Sharp L_{2r} threshold: r = 3 fails, r >= 4 separates
     max_a_l6 = max(l2r_val_dg(pt, 3) for pt in A_DG)
     min_b_l6 = min(l2r_val_dg(pt, 3) for pt in B_DG)
-    assert max_a_l6 == 2 * (17 ** 6)
-    assert min_b_l6 == 19 ** 6 + 8 ** 6
-    assert max_a_l6 > min_b_l6, "r=3 (L_6) must NOT separate the 8+8 integer pair."
+    assert max_a_l6 == 2 * (17 ** 6) == 48_275_138
+    assert min_b_l6 == 19 ** 6 + 8 ** 6 == 47_308_025
+    assert max_a_l6 > min_b_l6
 
     c4_thresh = 15_000_000_000
     max_a_l8 = max(l2r_val_dg(pt, 4) for pt in A_DG)
@@ -124,35 +122,34 @@ def verify_theorem1_dg_pair() -> None:
     assert max_a_l8 < c4_thresh < min_b_l8
     assert 2 * (17 ** 8) < 19 ** 8
 
-    # 4. Exact pairwise L_inf distance in (4x+y, -x+4y) coordinates among all 16 points
+    # Pairwise L_inf distance in (4x+y, -x+4y) coordinates
     uv_all = [(4 * x + y, -x + 4 * y) for x, y in all_pts]
     min_linf = min(
         max(abs(p[0] - q[0]), abs(p[1] - q[1]))
         for i, p in enumerate(uv_all)
         for q in uv_all[i + 1 :]
     )
-    assert min_linf == 8, f"Expected min L_inf distance 8, got {min_linf}"
+    assert min_linf == 8
     area_omega1 = Fraction(4, 17)
     area_k0 = Fraction(36 * 36, 17)
-    rel_l1 = area_omega1 / area_k0
-    assert rel_l1 == Fraction(1, 324)
+    assert area_omega1 / area_k0 == Fraction(1, 324)
 
-    # 5. Exact bivariate polynomial factorization P(x, y) = (x-1)(y-1)(y^2-x)(x^2*y-1) * Q(x, y)
+    # Exact bivariate polynomial factorization P = (x-1)(y-1)(y^2-x)(x^2*y-1) * Q
     x, y = sp.symbols("x y")
     p_shift = sum(x ** (px + 5) * y ** (py + 5) for px, py in A_DG) - sum(
         x ** (px + 5) * y ** (py + 5) for px, py in B_DG
     )
     factor_prod = sp.expand((x - 1) * (y - 1) * (y ** 2 - x) * (x ** 2 * y - 1))
     q_poly, rem = sp.div(p_shift, factor_prod, x, y, domain="ZZ")
-    assert rem == 0, "Exact factorization failed!"
+    assert rem == 0
     q_dict = sp.Poly(q_poly, x, y).as_dict()
-    assert len(q_dict) == 24, f"Expected 24 terms in Q, got {len(q_dict)}"
-    assert all(coeff == 1 for coeff in q_dict.values()), "Q must be a 0/1 polynomial!"
+    assert len(q_dict) == 24
+    assert all(coeff == 1 for coeff in q_dict.values())
     for (i, j) in q_dict:
         assert (6 - i, 6 - j) in q_dict
-        assert not (2 <= i <= 4 and 2 <= j <= 4), "Hollow interior must be empty!"
+        assert not (2 <= i <= 4 and 2 <= j <= 4)
 
-    # 6. Discrete convex lattice set K_0 \cap Z^2 check
+    # Discrete convex lattice set K_0 cap Z^2
     k0_lattice = {
         (px, py)
         for px in range(-6, 7)
@@ -163,21 +160,70 @@ def verify_theorem1_dg_pair() -> None:
     assert all(pt not in k0_lattice for pt in B_DG)
 
 
-def verify_theorem2_and_5_margins() -> None:
-    """Verify exact rational L_8 translation margin eps = 1/8 for R^d (d >= 2)."""
+def verify_structural_barriers() -> None:
+    """Verify Moment-Vanishing Barrier (deg <= 3) and 90-deg Symmetric Minimality."""
+    # 1. Exact vanishing of all 10 monomial moments a + b <= 3 on (A_DG, B_DG)
+    for deg in range(4):
+        for a in range(deg + 1):
+            b = deg - a
+            sum_a = sum((px ** a) * (py ** b) for px, py in A_DG)
+            sum_b = sum((px ** a) * (py ** b) for px, py in B_DG)
+            assert sum_a == sum_b, f"Moment x^{a} y^{b} failed to vanish!"
+
+    # Degree-4 moment strictly separates in average: sum_B (u^4 + v^4) > sum_A (u^4 + v^4)
+    q4_a = sum((4 * px + py) ** 4 + (-px + 4 * py) ** 4 for px, py in A_DG)
+    q4_b = sum((4 * px + py) ** 4 + (-px + 4 * py) ** 4 for px, py in B_DG)
+    assert q4_a == 1_002_252
+    assert q4_b == 1_085_196
+    assert q4_b > q4_a
+
+    # 2. Symbolic Vandermonde proof that 4 pairwise non-parallel linear forms span deg <= 3
+    # For V_4: verify x^3, x^2*y, x*y^2, y^3 lie in span{x^3, y^3, (2x+y)^3, (-x+2y)^3}
+    # Coefficient matrix of monomials [x^3, x^2*y, x*y^2, y^3]:
+    mat3 = sp.Matrix([
+        [1, 0, 8, -1],
+        [0, 0, 12, 6],
+        [0, 0, 6, -12],
+        [0, 1, 1, 8],
+    ])
+    assert mat3.det() == -180 and mat3.det() != 0
+
+    # 3. Exact 90-degree symmetric minimality: for any t > 1, no 4+4 90-deg symmetric pair exists
+    t, x, y = sp.symbols("t x y")
+    assert sp.expand((t * x + y) ** 2 - (t * x - y) ** 2 - 4 * t * x * y) == 0
+    assert sp.expand((t * x + y) ** 2 - (x + t * y) ** 2 - (t ** 2 - 1) * (x ** 2 - y ** 2)) == 0
+    # And D_{V4} itself has 8 positive + 8 negative terms
+    d_poly = sp.Poly(sp.expand((x - 1) * (y - 1) * (y ** 2 - x) * (x ** 2 * y - 1)), x, y).as_dict()
+    assert sum(1 for v in d_poly.values() if v > 0) == 8
+    assert sum(1 for v in d_poly.values() if v < 0) == 8
+
+
+def verify_two_sided_l1_and_margins() -> None:
+    """Verify exact two-sided L^1 octagon upper bound and R^d rational margins."""
+    # 1. Exact V(t)-additive octagon upper bound on S(phi*) for tau = sqrt(chi) - sqrt(chi - 1)
+    tau, r_sym, chi = sp.symbols("tau R chi", positive=True)
+    rel_err = (r_sym - 1) ** 2 / tau + (1 + tau - r_sym) ** 2 / (tau * (1 + tau))
+    r_opt = sp.solve(sp.Eq(sp.diff(rel_err, r_sym), 0), r_sym)[0]
+    assert sp.simplify(r_opt - 2 * (tau + 1) / (tau + 2)) == 0
+    min_err = sp.simplify(rel_err.subs(r_sym, r_opt))
+    assert sp.simplify(min_err - tau / (tau + 2)) == 0
+    # Second derivative strictly positive (unique global minimum on [1, 1 + tau])
+    assert sp.simplify(sp.diff(rel_err, r_sym, 2) - 2 * (tau + 2) / (tau * (1 + tau))) == 0
+    # At chi = 5 (tau = sqrt(5) - 2): tau / (tau + 2) = 1 - 2/sqrt(5)
+    assert sp.simplify((sp.sqrt(5) - 2) / sp.sqrt(5) - (1 - 2 / sp.sqrt(5))) == 0
+
+    # 2. Exact rational L_8 translation margin eps = 1/8 for R^d (d >= 2)
     eps = Fraction(1, 8)
     a_max = 2 * (Fraction(17) + eps) ** 8
     b_min = (Fraction(19) - eps) ** 8 + (Fraction(8) - eps) ** 8
     c4 = Fraction(15_000_000_000)
-    margin_in = c4 - a_max
-    margin_out = b_min - c4
-    assert margin_in > Fraction(200_000_000), f"Inner margin too small: {margin_in}"
-    assert margin_out > Fraction(1_000_000_000), f"Outer margin too small: {margin_out}"
+    assert c4 - a_max > Fraction(200_000_000)
+    assert b_min - c4 > Fraction(1_000_000_000)
     assert (2 * eps) ** 2 / 17 == Fraction(1, 272)
 
 
 def verify_theorem3_and_4_symbolic_family() -> None:
-    """Verify exact symbolic (k1, k2, s) rectangular zigzag family & cross-ratio duality."""
+    """Verify exact symbolic (k1, k2, s) rectangular zigzag family, sharp L_{2r} iff, and duality."""
     k1, k2 = sp.symbols("k1 k2", integer=True, positive=True)
     s, phi = sp.symbols("s phi", positive=True)
     j = sp.symbols("j", integer=True)
@@ -222,6 +268,7 @@ def verify_theorem3_and_4_symbolic_family() -> None:
     nt = (-1, s + t)
     lr = t * a1 * ((s + t) ** 2 + 1) / 2
     lt = t * a2 * ((s + t) ** 2 + 1) / 2
+    assert sp.simplify(lr / lt - sp.sqrt(k2 / k1)) == 0
     uv = lambda p: (
         sp.simplify((nr[0] * p[0] + nr[1] * p[1]) / lr),
         sp.simplify((nt[0] * p[0] + nt[1] * p[1]) / lt),
@@ -269,15 +316,30 @@ def verify_theorem3_and_4_symbolic_family() -> None:
     assert sp.simplify(rel_l1_sym - target_l1) == 0
     assert sp.expand(target_l1.subs({k1: 2, k2: 2}) - (161 - 72 * sp.sqrt(5))) == 0
 
+    # Exact sharp L_{2r} threshold verification for every entry of Table 2!
+    table2_expected = [
+        (1, 1, 2),
+        (1, 2, 2),
+        (1, 3, 3),
+        (2, 2, 4),
+        (1, 4, 4),
+        (1, 5, 4),
+        (2, 3, 5),
+        (3, 3, 7),
+    ]
+    for kk1, kk2, r_exp in table2_expected:
+        ch_val = 1 + kk1 * kk2
+        delta_val = Fraction(0) if (kk1 % 2 == 1 or kk2 % 2 == 1) else Fraction(1, max(kk1, kk2))
+        val_prev = Fraction(ch_val, ch_val - 1) ** (r_exp - 1) + delta_val ** (2 * (r_exp - 1))
+        val_curr = Fraction(ch_val, ch_val - 1) ** r_exp + delta_val ** (2 * r_exp)
+        assert val_prev <= 2 < val_curr, f"Sharp r_min check failed for {(kk1, kk2)}"
+
     a, b, c, d, m = sp.symbols("a b c d m", positive=True)
     cr = lambda w1, w2, w3, w4: (w1 - w3) * (w2 - w4) / ((w1 - w4) * (w2 - w3))
     chi_sym = cr(a, b, c, d)
     assert sp.simplify(cr(a, d, c, b) - chi_sym / (chi_sym - 1)) == 0
     chi_recip = 1 + 1 / m
     assert sp.simplify(chi_recip / (chi_recip - 1) - (1 + m)) == 0
-
-    n = sp.symbols("n", positive=True)
-    assert sp.simplify((sp.sqrt(n + 1) - sp.sqrt(n)) * (sp.sqrt(n + 1) + sp.sqrt(n)) - 1) == 0
 
 
 def verify_infinite_integer_family() -> None:
@@ -359,7 +421,8 @@ def main() -> None:
     ast_tuple = check_ast_zero_float(Path(__file__).resolve())
     assert ast_tuple == (0, 0, 0), f"AST purity violated: {ast_tuple}"
     verify_theorem1_dg_pair()
-    verify_theorem2_and_5_margins()
+    verify_structural_barriers()
+    verify_two_sided_l1_and_margins()
     verify_theorem3_and_4_symbolic_family()
     verify_infinite_integer_family()
     verify_positive_contrast()

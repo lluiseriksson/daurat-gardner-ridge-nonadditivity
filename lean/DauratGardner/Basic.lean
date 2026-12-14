@@ -1219,4 +1219,77 @@ theorem disk_additive (R : Int) :
   simp only [ridgeSum4, proj1, proj2, OrderedAddCommGroup.add]
   exact ⟨fun h => by omega, fun h => by omega⟩
 
+/-! ## Section 7: Structural Barriers -- 90-Degree 4+4 Minimality & Degree-3 Moment Vanishing -/
+
+private theorem int_mul_eq_zero_iff (a b : Int) (h : a * b = 0) : a = 0 ∨ b = 0 := by
+  exact Int.mul_eq_zero.mp h
+
+/-- Exact 90-degree symmetric minimality for all t >= 2:
+    If the 90-degree orbit A = {+-(x,y), +-(-y,x)} and its reflection B = {+-(x,-y), +-(y,x)}
+    have matching squares of v_3 = (t, 1) projections, then x = 0, y = 0, x = y, or x = -y,
+    so A and B coincide rather than forming a disjoint 4+4 switching pair. -/
+theorem no_90deg_4plus4_switching (t x y : Int) (ht : 2 ≤ t)
+    (hmatch : (t * x + y) * (t * x + y) = (t * x - y) * (t * x - y) ∨
+              (t * x + y) * (t * x + y) = (x + t * y) * (x + t * y)) :
+    x = 0 ∨ y = 0 ∨ x = y ∨ x = -y := by
+  rcases hmatch with h1 | h2
+  · have hdiff : (4 * t) * (x * y) = 0 := by
+      have hexp : (t * x + y) * (t * x + y) - (t * x - y) * (t * x - y) = (4 * t) * (x * y) := by
+        simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.mul_assoc]
+        have c1 : y * (t * x) = t * (x * y) := by rw [Int.mul_comm y (t * x), Int.mul_assoc]
+        rw [c1]; omega
+      omega
+    rcases int_mul_eq_zero_iff (4 * t) (x * y) hdiff with h4t | hxy
+    · omega
+    · rcases int_mul_eq_zero_iff x y hxy with hx | hy
+      · exact Or.inl hx
+      · exact Or.inr (Or.inl hy)
+  · have hdiff : (t * t - 1) * ((x - y) * (x + y)) = 0 := by
+      have hexp : (t * x + y) * (t * x + y) - (x + t * y) * (x + t * y) =
+          (t * t - 1) * ((x - y) * (x + y)) := by
+        simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.one_mul, Int.mul_assoc]
+        have c1 : x * (t * x) = t * (x * x) := by rw [int_mul_comm3]
+        have c2 : x * (t * y) = t * (x * y) := by rw [int_mul_comm3]
+        have c3 : y * (t * x) = t * (x * y) := by rw [Int.mul_comm y (t * x), Int.mul_assoc]
+        have c4 : y * (t * y) = t * (y * y) := by rw [int_mul_comm3]
+        have c5 : t * (x * (t * x)) = t * (t * (x * x)) := by rw [c1]
+        have c6 : t * (y * (t * y)) = t * (t * (y * y)) := by rw [c4]
+        have c7 : y * x = x * y := Int.mul_comm y x
+        rw [c2, c3, c5, c6, c7]; omega
+      omega
+    have ht2 : 4 ≤ t * t := Int.mul_le_mul ht ht (by omega) (by omega)
+    rcases int_mul_eq_zero_iff (t * t - 1) ((x - y) * (x + y)) hdiff with htt | hxy
+    · omega
+    · rcases int_mul_eq_zero_iff (x - y) (x + y) hxy with hsub | hadd
+      · exact Or.inr (Or.inr (Or.inl (by omega)))
+      · exact Or.inr (Or.inr (Or.inr (by omega)))
+
+def momentSum (pts : List (Int × Int)) (a b : Nat) : Int :=
+  listSum (pts.map (fun p => p.1 ^ a * p.2 ^ b))
+
+/-- Exact degree <= 3 moment vanishing and strict degree-4 separation on (A_dg, B_dg). -/
+theorem moment_vanishing_deg3_dg :
+    (∀ a b : Nat, a + b ≤ 3 → momentSum A_dg a b = momentSum B_dg a b) ∧
+    listSum (A_dg.map (fun p => (4 * p.1 + p.2) ^ 4 + (-p.1 + 4 * p.2) ^ 4)) <
+    listSum (B_dg.map (fun p => (4 * p.1 + p.2) ^ 4 + (-p.1 + 4 * p.2) ^ 4)) := by
+  constructor
+  · intro a b hab
+    match a, b with
+    | 0, 0 => rfl
+    | 1, 0 => rfl
+    | 0, 1 => rfl
+    | 2, 0 => rfl
+    | 1, 1 => rfl
+    | 0, 2 => rfl
+    | 3, 0 => rfl
+    | 2, 1 => rfl
+    | 1, 2 => rfl
+    | 0, 3 => rfl
+    | a + 4, _ => omega
+    | _, b + 4 => omega
+    | a + 1, b + 3 => omega
+    | a + 2, b + 2 => omega
+    | a + 3, b + 1 => omega
+  · decide
+
 end DauratGardner

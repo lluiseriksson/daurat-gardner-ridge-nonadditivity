@@ -19,7 +19,8 @@ def test_ast_zero_float_purity() -> None:
 
 def test_exact_zero_float_suite() -> None:
     vzf.verify_theorem1_dg_pair()
-    vzf.verify_theorem2_and_5_margins()
+    vzf.verify_structural_barriers()
+    vzf.verify_two_sided_l1_and_margins()
     vzf.verify_theorem3_and_4_symbolic_family()
     vzf.verify_infinite_integer_family()
     vzf.verify_positive_contrast()
@@ -85,3 +86,14 @@ def test_adversarial_negative_control_unit_disk_is_additive() -> None:
         for y in range(-6, 7):
             val = (r2 - x * x) + (-y * y)
             assert (val >= 0) == (x * x + y * y <= r2)
+
+
+def test_adversarial_negative_control_t1_octagon_4plus4_exists() -> None:
+    """Contrast with Theorem (90-deg minimality): at t = 1 (chi = 2), a 4+4 pair DOES exist."""
+    a_oct = [(2, 1), (-1, 2), (-2, -1), (1, -2)]
+    b_oct = [(2, -1), (1, 2), (-2, 1), (-1, -2)]
+    assert len(set(a_oct + b_oct)) == 8
+    for vx, vy in ((1, 0), (0, 1), (1, 1), (-1, 1)):
+        assert sorted(vx * x + vy * y for x, y in a_oct) == sorted(
+            vx * x + vy * y for x, y in b_oct
+        )

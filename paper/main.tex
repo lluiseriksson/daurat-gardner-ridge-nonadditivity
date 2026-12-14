@@ -28,7 +28,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 
 \title{Refutation of Daurat and Gardner's Ridge-Function Representation Problem\\
-and Quantitative Non-Additivity of Planar Convex Bodies}
+and Two-Sided Quantitative Non-Additivity of Planar Convex Bodies}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -36,24 +36,26 @@ and Quantitative Non-Additivity of Planar Convex Bodies}
 \maketitle
 
 \begin{abstract}
-Problem 1.46 of A.~Daurat and R.~J.~Gardner in the American Institute of Mathematics problem list \emph{Fourier Analytic Methods in Convex Geometry} asks whether every planar convex body $K \subset \R^2$ can be represented as the nonnegative superlevel set $K = \{x \in \R^2 : \sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0\}$ of four ridge functions along the four Gardner and McMullen uniqueness directions $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$. We refute this problem completely and establish a quantitative, multi-parametric theory of ridge-function non-additivity for convex bodies.
+Problem 1.46 of A.~Daurat and R.~J.~Gardner in the American Institute of Mathematics problem list \emph{Fourier Analytic Methods in Convex Geometry} asks whether every planar convex body $K \subset \R^2$ can be represented as the nonnegative superlevel set $K = \{x \in \R^2 : \sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0\}$ of four ridge functions along the four Gardner and McMullen uniqueness directions $V_4 = \{(1,0), (0,1), (2,1), (-1,2)\}$. We refute this problem completely, explain the structural algebraic barriers that concealed the obstruction, and establish two-sided quantitative non-additivity bounds across an infinite family of cross-ratios.
 
-First, we construct an explicit balanced $8+8$ integer switching pair $(A, B) \subset \Z^2$ whose projections along every direction in $V_4$ coincide as multisets while satisfying $\max(|4x+y|, |-x+4y|) = 17$ on $A$ and $19$ on $B$. This rules out any ridge-function representation of the rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$, of every smooth real-analytic strictly convex rotated $L_{2r}$ ball $(4x+y)^{2r} + (-x+4y)^{2r} \le C_r$ for $r \ge 4$, and of the finite convex lattice set $K_0 \cap \Z^2$, even for arbitrary (not necessarily measurable) univariate functions $f_1, \dots, f_4 : \R \to \R$. Second, via pairwise-disjoint translation averaging, we strengthen pointwise refutation to a scale-invariant quantitative $L^1$ lower bound $\inf_E \Leb(K_0 \triangle E)/\Leb(K_0) \ge 1/324$ over all measurable $V_4$-additive sets $E$, construct an explicit measurable set $E_0 \neq K_0$ sharing all four parallel X-rays with $K_0$, and exhibit a smooth compactly supported X-ray kernel ghost $g \in C_c^\infty(\R^2) \cap \ker X_{V_4}$ ruling out weak $L^1$ representations. Third, we embed $(A, B)$ into a continuous angular family showing that every rotated square with orientation $\phi \in (0, \arctan(1/2))$ fails to be $V_4$-additive, with exact separation ratio $\cos(2\phi) + \frac{1}{2}\sin(2\phi) > 1$ peaking at $\sqrt{5}/2$ and yielding an improved relative $L^1$ deficit $(\sqrt{5}-2)^4 = 161 - 72\sqrt{5}$. Fourth, we generalize the construction to an explicit $(2k_1+2k_2) + (2k_1+2k_2)$ rectangular zigzag family covering every four-direction set whose ordered cross-ratio satisfies $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$ (including infinitely many Gardner and McMullen uniqueness quadruples $\chi \ge 5$), with optimal separation $\sqrt{\chi/(\chi-1)}$ and $GL_2(\R)$-invariant $L^1$ lower bound $(\sqrt{\chi} - \sqrt{\chi-1})^4$, as well as a $4k+4k$ integer specialization for all $\chi = 1 + k^2$ ($k \ge 1$). Finally, we lift the obstruction to $\R^d$ for all $d \ge 2$ against $d+2$ hyperplane ridge functions, contrast these failures with explicit positive representations for aligned squares and ellipses, and provide full machine-checked verification in Python (exact zero-float arithmetic and 50-digit interval checks) and Lean 4.36.0 (\texttt{Init}-only).
+First, we construct an explicit balanced $8+8$ integer switching pair $(A, B) \subset \Z^2$ whose projections along every direction in $V_4$ coincide as multisets while satisfying $\max(|4x+y|, |-x+4y|) = 17$ on $A$ and $19$ on $B$. By dilation invariance, this rules out any ridge-function representation of the rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$, of every smooth real-analytic strictly convex rotated $L_{2r}$ ball $\{(4x+y)^{2r} + (-x+4y)^{2r} \le C\}$ with integer $r \ge 4$ and arbitrary radius $C > 0$, and of the finite convex lattice set $K_0 \cap \Z^2$, even for arbitrary (not necessarily measurable) functions $f_1, \dots, f_4 : \R \to \R$. Second, we establish three structural barriers explaining why this counterexample was missed by earlier experiments: every $m$-direction balanced signed measure annihilates all bivariate polynomials of degree at most $m - 1$ (ruling out ellipses and cubic level sets for $m = 4$), no $90^\circ$-symmetric $4+4$ switching pair exists for $V(t) = \{(1,0),(0,1),(t,1),(-1,t)\}$ whenever $t > 1$ (making $8+8$ strictly minimal among $90^\circ$-symmetric switchings and matching the $16$-term cardinality of the minimal non-convex ghost $D_{V_4}$), and the bivariate generating polynomial factors as $P = (x-1)(y-1)(y^2-x)(x^2y-1)Q$ with a $24$-term hollow-loop $\{0,1\}$-quotient $Q$. Third, via pairwise-disjoint translation averaging, we prove a scale-invariant quantitative $L^1$ lower bound $\Leb(K_0 \triangle E)/\Leb(K_0) \ge 1/324$ over all measurable $V_4$-additive sets $E$, construct an explicit measurable set $E_0 \neq K_0$ sharing all four parallel X-rays with $K_0$, and use a smooth ghost $g \in C_c^\infty(\R^2) \cap \ker X_{V_4}$ to refute locally integrable weak $L^1$ representations via Fubini's theorem. Fourth, we generalize the construction to an explicit $(2k_1+2k_2) + (2k_1+2k_2)$ rectangular zigzag family covering every four-direction set with ordered cross-ratio $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$, yielding the angular continuum $\phi \in (0, \arctan(1/2))$ of non-$V_4$-additive rotated squares, the exact sharp $L_{2r}$ separation threshold, an infinite $4k+4k$ integer family for $\chi = 1 + k^2$, and exact two-sided $L^1$ bounds $\tau^4 \le \inf_E \Leb(S(\phi^*) \triangle E)/\Leb(S(\phi^*)) \le \tau/(\tau+2)$ where $\tau = \sqrt{\chi} - \sqrt{\chi-1}$ (giving $161 - 72\sqrt{5} \le \inf \le 1 - 2/\sqrt{5}$ for $V_4$). Finally, we lift the obstruction to $\R^d$ ($d \ge 2$), contrast it with explicit positive representations, and provide machine-checked verification in Python (AST zero-float and 60-digit checks) and Lean 4.36.0 (\texttt{Init}-only).
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-A central theme of geometric and discrete tomography, originating in Hammer's X-ray problem~\cite{Hammer1963}, is the relationship between \emph{uniqueness} from parallel X-rays along a finite set of directions and \emph{additivity}, meaning representability as a thresholded sum of ridge functions along those directions. For a finite set of pairwise non-parallel nonzero vectors $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$, a \emph{ridge function} with normal $v_j$ is a function of the form $x \mapsto f_j(\langle x, v_j \rangle)$ for some univariate function $f_j : \R \to \R$; such a function is constant along lines orthogonal to $v_j$. A subset $E \subset \R^2$ is called \emph{$V$-additive} if there exist univariate functions $f_1, \dots, f_m : \R \to \R$ such that
+A central problem of geometric and discrete tomography, originating in Hammer's X-ray problem~\cite{Hammer1963}, is to understand the gap between \emph{uniqueness} from parallel X-rays along a finite set of directions and \emph{additivity}, meaning representability as a thresholded sum of ridge functions along those directions. For a finite set of pairwise non-parallel nonzero vectors $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$, a \emph{ridge function} with normal $v_j$ has the form $x \mapsto f_j(\langle x, v_j \rangle)$ for some univariate function $f_j : \R \to \R$; it is constant along every line orthogonal to $v_j$. A subset $E \subset \R^2$ is \emph{$V$-additive} if there exist univariate functions $f_1, \dots, f_m : \R \to \R$ such that
 \begin{equation}\label{eq:v-additive}
 E = \left\{x \in \R^2 : \sum_{j=1}^m f_j(\langle x, v_j \rangle) \ge 0\right\}.
 \end{equation}
-The parallel X-ray of an integrable function $h \in L^1(\R^2)$ orthogonal to $v_j$ is the line-integral function $X_{v_j^\perp} h(t) = \int_{\langle x, v_j \rangle = t} h(x)\, ds(x)$. Whenever $E$ is bounded and measurable and~\eqref{eq:v-additive} holds with measurable $f_j$ (or boundedly additive $f_j$), $E$ is uniquely determined up to Lebesgue measure zero among \emph{all} bounded measurable sets by its parallel X-rays along $v_1^\perp, \dots, v_m^\perp$~\cite{FLRS1990,Gardner2006}. For two coordinate directions, Fishburn, Lagarias, Reeds, and Shepp~\cite{FLRS1990,FLRS1991} showed that uniqueness among measurable sets is tightly coupled to additivity.
+The parallel X-ray of $h \in L^1(\R^2)$ along lines orthogonal to $v_j$ is $X_{v_j^\perp} h(t) = \int_{\langle x, v_j \rangle = t} h(x)\, ds(x)$. When $E$ is bounded and measurable and~\eqref{eq:v-additive} holds with locally integrable (or bounded) measurable functions $f_j$, an immediate Fubini argument shows that $E$ is uniquely determined up to Lebesgue measure zero among \emph{all} bounded measurable sets by its parallel X-rays along $v_1^\perp, \dots, v_m^\perp$~\cite{FLRS1990,Gardner2006}. For two coordinate directions, Fishburn, Lagarias, Reeds, and Shepp~\cite{FLRS1990,FLRS1991} showed that bounded additivity is essentially equivalent to uniqueness among measurable sets.
 
-For planar convex bodies (compact convex subsets of $\R^2$ with nonempty interior), Gardner and McMullen~\cite{GardnerMcMullen1980} proved a landmark theorem: no three directions suffice to uniquely determine every planar convex body by parallel X-rays, whereas four directions suffice if and only if they are not affinely equivalent to a subset of the edge and diagonal directions of a regular polygon, equivalently, if and only if their ordered cross-ratio satisfies $\chi \notin \{4/3, 3/2, 2, 3, 4\}$. A canonical example is the self-orthogonal quadruple
+For planar convex bodies (compact convex sets in $\R^2$ with nonempty interior), Gardner and McMullen~\cite{GardnerMcMullen1980} proved that no three directions suffice for uniqueness, whereas four directions uniquely determine every planar convex body if and only if their ordered cross-ratio avoids the five exceptional values $\{4/3, 3/2, 2, 3, 4\}$ arising from affine-regular $U$-polygons. A canonical example is the self-orthogonal quadruple
 \begin{equation}\label{eq:V4}
 V_4 = \{v_1, v_2, v_3, v_4\} = \{(1,0),\; (0,1),\; (2,1),\; (-1,2)\},
 \end{equation}
-which has ordered cross-ratio $\chi = 5$ and satisfies $\{v_1^\perp, v_2^\perp, v_3^\perp, v_4^\perp\} = V_4$ (as sets of lines), so line directions and normal directions coincide. Gardner and Gritzmann~\cite{GardnerGritzmann1997} established the corresponding four-direction uniqueness theorem for finite convex lattice sets $F = \Z^2 \cap \conv(F)$. Motivated by stability and linear-programming reconstruction~\cite{BrunettiDaurat2005}, A.~Daurat and R.~J.~Gardner posed the following open problem in the American Institute of Mathematics problem list \emph{Fourier Analytic Methods in Convex Geometry}~\cite{AIM146}:
+which has ordered cross-ratio $\chi = 5$ and satisfies $\{v_1^\perp, v_2^\perp, v_3^\perp, v_4^\perp\} = V_4$ as sets of lines, so normal and line directions coincide. Gardner and Gritzmann~\cite{GardnerGritzmann1997} established the corresponding four-direction uniqueness theorem for finite convex lattice sets $F = \Z^2 \cap \conv(F)$.
+
+Why, then, was it open whether every planar convex body is $V_4$-additive? Three classical facts pointed in opposite directions. First, every ellipse is $V_4$-additive (indeed $V$-additive for any three non-parallel directions), every polygon with facet normals in $V_4 \cup (-V_4)$ is $V_4$-additive, and the Gardner and McMullen theorem rules out any two-sided convex switching configuration ($U$-polygon) for $V_4$. Second, Brunetti and Daurat~\cite{BrunettiDaurat2005} investigated stability and linear-programming reconstruction of convex lattice sets under four Gardner and McMullen directions, found no non-additive convex counterexamples in their experiments, and explicitly asked whether convexity implies additivity (which would simultaneously imply stability and uniqueness among all measurable sets). Third, as we prove in Theorem~\ref{thm:barriers}, any $V_4$-balanced switching pair must annihilate all polynomials of degree at most $3$, cannot have $90^\circ$-symmetric size $4+4$, and requires a hollow-loop quotient polynomial whose negative support sits completely outside the convex hull of its positive support while its positive support sits inside the convex hull of its negative support (one-sided rather than two-sided convex separation). This motivated the following problem in the American Institute of Mathematics problem list \emph{Fourier Analytic Methods in Convex Geometry}~\cite{AIM146}:
 
 \medskip
 \noindent\textbf{Problem 1.46 (A.~Daurat and R.~J.~Gardner~\cite{AIM146}).}
@@ -64,7 +66,7 @@ K = \{x \in \R^2 : (f_1 + f_2 + f_3 + f_4)(x) \ge 0\},
 where $f_1, \dots, f_4$ are ridge functions in the four directions $v_1 = (1,0)$, $v_2 = (0,1)$, $v_3 = (2,1)$, and $v_4 = (-1,2)$?}
 \medskip
 
-In this paper, we answer Problem~1.46 in the negative with an elementary, explicit, and completely self-contained obstruction, and we develop its quantitative, geometric, cross-ratio, and higher-dimensional extensions. Notice that our non-additivity results do not require measurability, continuity, or boundedness of the univariate functions $f_j : \R \to \R$; our quantitative $L^1$ bounds apply to all measurable $V$-additive sets.
+Although Problem~1.46 assumes measurable ridge functions, our pointwise refutations require no measurability, continuity, or boundedness whatsoever, while our quantitative $L^1$ bounds cover all measurable $V$-additive sets.
 
 \begin{theorem}[Refutation of Problem 1.46]\label{thm:main1}
 Let $V_4 = \{(1,0),\allowbreak (0,1),\allowbreak (2,1),\allowbreak (-1,2)\}$, and define the eight-point integer sets
@@ -74,15 +76,11 @@ B &= \{(-5,1),\; (-4,-3),\; (-3,4),\; (-1,-5),\; (1,5),\; (3,-4),\; (4,3),\; (5,
 \end{align*}
 Then $A$ and $B$ are disjoint, have identical projection multisets along every $v \in V_4$, and satisfy $\max(|4x+y|, |-x+4y|) = 17$ for all $(x,y) \in A$ and $\max(|4x+y|, |-x+4y|) = 19$ for all $(x,y) \in B$. Consequently:
 \begin{enumerate}
-\item[(a)] Every planar convex body $K \subset \R^2$ satisfying $A \subset K$ and $B \cap K = \emptyset$ fails to be $V_4$-additive for arbitrary (not necessarily measurable) functions $f_1, \dots, f_4 : \R \to \R$. In particular, this holds for the rotated square
+\item[(a)] Every planar convex body $K \subset \R^2$ admitting a dilation $\lambda K$ ($\lambda > 0$) with $A \subset \lambda K$ and $B \cap (\lambda K) = \emptyset$ fails to be $V_4$-additive for arbitrary (not necessarily measurable) functions $f_1, \dots, f_4 : \R \to \R$. In particular, this holds for the rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$ (and every homothet of $K_0$) and for every smooth real-analytic strictly convex rotated $L_{2r}$ ball
 \[
-K_0 = \{(x,y) \in \R^2 : \max(|4x+y|, |-x+4y|) \le 18\}
+K^{(2r)}_C = \{(x,y) \in \R^2 : (4x+y)^{2r} + (-x+4y)^{2r} \le C\}
 \]
-and for every smooth real-analytic strictly convex rotated $L_{2r}$ ball
-\[
-K^{(2r)} = \{(x,y) \in \R^2 : (4x+y)^{2r} + (-x+4y)^{2r} \le C_r\}
-\]
-with integer $r \ge 4$ and $2 \cdot 17^{2r} < C_r < 19^{2r} + 8^{2r}$ (for $r = 4$, one may take $C_4 = 15 \cdot 10^9$, since $2 \cdot 17^8 = 13{,}951{,}514{,}882 < 15 \cdot 10^9 < 17{,}000{,}340{,}257 = 19^8 + 8^8$).
+with integer $r \ge 4$ and arbitrary radius $C > 0$ (at $r = 4$ and $C = 15 \cdot 10^9$, $A$ and $B$ themselves separate $K^{(8)}_C$ since $2 \cdot 17^8 = 13{,}951{,}514{,}882 < 15 \cdot 10^9 < 17{,}000{,}340{,}257 = 19^8 + 8^8$).
 \item[(b)] The finite convex lattice set $F_0 = K_0 \cap \Z^2$ is uniquely determined among convex lattice sets by its four discrete X-rays in $V_4$, yet is not $V_4$-additive.
 \item[(c)] The shifted generating polynomial $P(x,y) = \sum_{(a,b) \in A} x^{a+5} y^{b+5} - \sum_{(a,b) \in B} x^{a+5} y^{b+5}$ admits the exact integer factorization
 \[
@@ -92,7 +90,20 @@ where $Q(x,y) \in \Z[x,y]$ is a centrally symmetric $24$-term $\{0,1\}$-polynomi
 \end{enumerate}
 \end{theorem}
 
-Pointwise non-additivity leaves open whether $K_0$ might coincide with a $V_4$-additive set up to a Lebesgue null set, or be approximated arbitrarily closely in $L^1(\R^2)$ by $V_4$-additive sets, or remain uniquely determined by its four X-rays among all bounded measurable sets. Theorem~\ref{thm:quant} settles all three questions negatively with explicit constants.
+The next theorem explains algebraically why $8+8$ points and quartic or higher boundary geometry are necessary for $V_4$.
+
+\begin{theorem}[Structural barriers]\label{thm:barriers}
+\begin{enumerate}
+\item[(a)] \emph{Moment-vanishing barrier:} For any $m \ge 1$ pairwise non-parallel vectors $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$ and any compactly supported finite signed measure $\mu = \mu_+ - \mu_-$ with $X_{v_j^\perp}(\mu) = 0$ for all $j = 1, \dots, m$, every bivariate polynomial $p \in \R[x, y]$ of total degree at most $m - 1$ satisfies
+\[
+\int_{\R^2} p(x, y)\, d\mu(x, y) = 0.
+\]
+In particular, for $m = 4$, no quadratic (ellipse) or cubic polynomial level set can separate a $V$-balanced switching pair. On $(A, B)$ of Theorem~\ref{thm:main1}, all ten monomial moments of degree at most $3$ vanish identically, while the quartic moment strictly separates in average: $\sum_{b \in B}(u(b)^4 + v(b)^4) = 1{,}085{,}196 > 1{,}002{,}252 = \sum_{a \in A}(u(a)^4 + v(a)^4)$.
+\item[(b)] \emph{Exact $90^\circ$-symmetric minimality:} Let $V(t) = \{(1,0), (0,1), (t,1), (-1,t)\}$ with $t > 1$ (equivalently $\chi = 1 + t^2 > 2$). There does not exist any disjoint $4+4$ $V(t)$-balanced switching pair $(A_4, B_4) \subset \R^2$ in which both $A_4$ and $B_4$ are invariant under $90^\circ$ rotation. (By contrast, at $t = 1$, $\chi = 2$, the regular octagon yields a disjoint $4+4$ pair.) Consequently, the $8+8$ pair of Theorem~\ref{thm:main1} has the minimum possible cardinality among all $90^\circ$-symmetric switching pairs for $V_4$, and matches the $16$-term support cardinality of the minimal non-convex integer ghost $D_{V_4}(x,y) = (x-1)(y-1)(y^2-x)(x^2y-1)$.
+\end{enumerate}
+\end{theorem}
+
+We next strengthen pointwise non-additivity to quantitative $L^1$ separation, measurable non-uniqueness, and locally integrable weak $L^1$ obstruction.
 
 \begin{theorem}[Quantitative $L^1$ deficit, measurable non-uniqueness, and $C_c^\infty$ ghost]\label{thm:quant}
 Let $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$ and let $\Omega_1 = \{(t_1,t_2) \in \R^2 : \max(|4t_1+t_2|, |-t_1+4t_2|) < 1\}$, which has area $\Leb(\Omega_1) = 4/17$.
@@ -108,37 +119,20 @@ In particular, $K_0$ is not $V_4$-additive even up to Lebesgue measure zero.
 E_0 = \Bigl(K_0 \setminus \bigcup_{a \in A}(a + \Omega_1)\Bigr) \cup \bigcup_{b \in B}(b + \Omega_1)
 \]
 satisfies $\Leb(K_0 \triangle E_0) = 64/17 > 0$ and has the exact same parallel X-rays as $K_0$ in all four directions of $V_4$. Thus Gardner and McMullen uniqueness among convex bodies strictly fails among bounded measurable sets for $V_4$.
-\item[(d)] For any nonnegative bump function $\psi \in C_c^\infty(\Omega_1)$ with $\int \psi = 1$, the smooth ghost $g(x) = \sum_{a \in A} \psi(x - a) - \sum_{b \in B} \psi(x - b)$ lies in $C_c^\infty(\R^2) \cap \ker X_{V_4}$, satisfies $g \ge 0$ on $K_0$ and $g \le 0$ on $\R^2 \setminus K_0$ with $\int_{K_0} g = 8$, and therefore rules out weak $L^1$ ridge-function representations of $K_0$.
+\item[(d)] For any nonnegative bump function $\psi \in C_c^\infty(\Omega_1)$ with $\int \psi = 1$, the smooth ghost $g(x) = \sum_{a \in A} \psi(x - a) - \sum_{b \in B} \psi(x - b)$ lies in $C_c^\infty(\R^2) \cap \ker X_{V_4}$, satisfies $g \ge 0$ on $K_0$ and $g \le 0$ on $\R^2 \setminus K_0$ with $\int_{K_0} g = 8$. Consequently, there do not exist locally integrable functions $f_1, \dots, f_4 \in L^1_{\mathrm{loc}}(\R)$ such that $F(x) = \sum_{j=1}^4 f_j(\langle x, v_j \rangle)$ satisfies $F \ge 0$ a.e.\ on $K_0$ and $F < 0$ a.e.\ on $\R^2 \setminus K_0$.
 \end{enumerate}
 \end{theorem}
 
-Remarkably, the discrete pair $(A, B)$ of Theorem~\ref{thm:main1} is not an isolated lattice coincidence: it belongs both to a continuous angular continuum of rotated squares for $V_4$ and to an infinite two-parameter rectangular zigzag family valid across infinitely many cross-ratios.
-
-\begin{theorem}[Continuous angular continuum of non-additive rotated squares for $V_4$]\label{thm:angular}
-For every angle $\phi \in (0, \arctan(1/2))$, the rotated unit square
-\[
-S(\phi) = \{(x,y) \in \R^2 : \max(|x\cos\phi + y\sin\phi|,\; |-x\sin\phi + y\cos\phi|) \le 1\}
-\]
-admits an explicit $8+8$ $V_4$-balanced switching pair $(A(\phi), B(\phi))$ whose points lie at norm $1$ on $A(\phi)$ and at uniform norm
-\[
-\rho_2(\phi) = \cos(2\phi) + \frac{1}{2}\sin(2\phi) > 1
-\]
-on $B(\phi)$. Consequently, $S(\phi)$ is not $V_4$-additive for any $\phi \in (0, \arctan(1/2))$. The separation ratio $\rho_2(\phi)$ is uniquely maximized at the angular bisector $\phi_* = \frac{1}{2}\arctan(1/2)$ with peak value $\rho_2(\phi_*) = \sqrt{5}/2$, yielding the sharper scale-invariant $L^1$ lower bound
-\[
-\inf_{E \text{ measurable } V_4\text{-additive}} \frac{\Leb(S(\phi_*) \triangle E)}{\Leb(S(\phi_*))} \ge (\sqrt{5} - 2)^4 = 161 - 72\sqrt{5} \approx 0.00310562.
-\]
-\end{theorem}
-
-Every four-tuple $V = \{v_1, v_2, v_3, v_4\} \subset \R^2 \setminus \{0\}$ of pairwise non-parallel vectors has an ordered cross-ratio $\chi \in (1, \infty)$ (unique up to the involution $\chi \leftrightarrow \chi/(\chi - 1)$ induced by reordering) and is $GL_2(\R)$-equivalent to the self-orthogonal canonical quadruple
+Every four-tuple $V = \{v_1, v_2, v_3, v_4\} \subset \R^2 \setminus \{0\}$ of pairwise non-parallel vectors has an ordered cross-ratio $\chi \in (1, \infty)$ (unique up to the involution $\chi \leftrightarrow \chi/(\chi - 1)$ induced by reordering) and is $GL_2(\R)$-equivalent to the canonical self-orthogonal quadruple
 \begin{equation}\label{eq:Vt}
 V(t) = \{(1,0),\; (0,1),\; (t,1),\; (-1,t)\}, \qquad t = \sqrt{\chi - 1} > 0.
 \end{equation}
-Our next theorem constructs explicit balanced switching pairs for every cross-ratio $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$, covering infinitely many Gardner and McMullen uniqueness quadruples ($\chi \ge 5$).
+Our main parametric theorem unifies the continuous angular continuum of rotated squares for $V_4$, an infinite family of cross-ratios including infinitely many Gardner and McMullen uniqueness quadruples ($\chi \ge 5$), sharp $L_{2r}$ thresholds, an infinite integer lattice family, and exact two-sided quantitative $L^1$ bounds.
 
-\begin{theorem}[Universal cross-ratio family and infinite integer lattice family]\label{thm:universal}
-Let $V \subset \R^2 \setminus \{0\}$ be any four-direction set whose ordered cross-ratio satisfies $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$. After permuting $V$ if necessary so that $\chi \in \Z_{\ge 2}$ and writing $\chi = 1 + k_1 k_2$ with positive integers $k_1, k_2 \in \N$, set $t = \sqrt{k_1 k_2}$.
+\begin{theorem}[Universal cross-ratio family, sharp $L_{2r}$ threshold, and two-sided $L^1$ bounds]\label{thm:universal}
+Let $V \subset \R^2 \setminus \{0\}$ be any four-direction set whose ordered cross-ratio satisfies $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$. After permuting $V$ if necessary so that $\chi \in \Z_{\ge 2}$ and writing $\chi = 1 + k_1 k_2$ with positive integers $k_1, k_2 \in \N$, set $t = \sqrt{k_1 k_2}$ and $\tau = \sqrt{\chi} - \sqrt{\chi - 1} \in (0, 1)$.
 \begin{enumerate}
-\item[(a)] For every real parameter $s > 0$, there exists an explicit $(2k_1 + 2k_2) + (2k_1 + 2k_2)$ balanced switching pair $(A_{k_1,k_2}(s), B_{k_1,k_2}(s))$ for $V(t)$ such that all points of $A_{k_1,k_2}(s)$ lie on the boundary of an explicit rotated rectangle (norm $1$) and all points of $B_{k_1,k_2}(s)$ lie strictly outside at uniform norm
+\item[(a)] \emph{Continuous family and angular continuum:} For every $s > 0$, there exists an explicit $(2k_1 + 2k_2) + (2k_1 + 2k_2)$ balanced switching pair $(A_{k_1,k_2}(s), B_{k_1,k_2}(s))$ for $V(t)$ such that all points of $A_{k_1,k_2}(s)$ lie on the boundary of a rotated rectangle of exact aspect ratio $L_R / L_T = \sqrt{k_2/k_1}$ (norm $1$) and all points of $B_{k_1,k_2}(s)$ lie strictly outside at uniform norm
 \[
 \rho(t, s) = 1 + \frac{2s}{t\bigl((s + t)^2 + 1\bigr)} > 1.
 \]
@@ -146,53 +140,66 @@ Setting $s = \cot\phi - t$ for $\phi \in (0, \arctan(1/t))$ yields
 \[
 \rho(t, \phi) = \cos(2\phi) + \frac{1}{t}\sin(2\phi).
 \]
-\item[(b)] The separation ratio $\rho(t, s)$ is uniquely maximized at $s^* = \sqrt{\chi}$, corresponding to $\phi^* = \frac{1}{2}\arctan(1/t)$, with peak value
+In particular, when $k_1 = k_2 = 2$ ($V_4$), every rotated square $S(\phi) = \{\max(|x\cos\phi + y\sin\phi|, |-x\sin\phi + y\cos\phi|) \le 1\}$ with $\phi \in (0, \arctan(1/2))$ is not $V_4$-additive.
+\item[(b)] \emph{Optimal separation, sharp $L_{2r}$ threshold, and lower $L^1$ bound:} The ratio $\rho(t, s)$ is uniquely maximized at $s^* = \sqrt{\chi}$, corresponding to the bisector angle $\phi^* = \frac{1}{2}\arctan(1/t)$ (with $\tan\phi^* = \tau$), attaining $\rho^*(\chi) = \sqrt{\chi/(\chi - 1)}$. Pulling back via the $GL_2(\R)$ equivalence produces a convex parallelogram $K^* \subset \R^2$ satisfying the $GL_2(\R)$-invariant lower bound
 \[
-\rho^*(\chi) = \sqrt{\frac{\chi}{\chi - 1}}.
+\inf_{E \text{ measurable } V\text{-additive}} \frac{\Leb(K^* \triangle E)}{\Leb(K^*)} \ge \tau^4 = \left(\sqrt{\chi} - \sqrt{\chi - 1}\right)^4,
 \]
-At $s = s^*$, pulling back via the $GL_2(\R)$ equivalence produces a convex parallelogram $K^* \subset \R^2$ (and smooth real-analytic $L_{2r}$ bodies for every integer $r > \ln 2 / \ln(\chi/(\chi-1))$) satisfying the $GL_2(\R)$-invariant quantitative $L^1$ lower bound
+together with an explicit measurable set $E^* \neq K^*$ sharing all four X-rays with $K^*$ along $V^\perp$. Moreover, in the normalized rectangle coordinates $(u, v)$ of $K^*$, the real-analytic strictly convex body $\{u^{2r} + v^{2r} \le C\}$ (for any $C > 0$) separates a dilation of $(A_{k_1,k_2}(s^*), B_{k_1,k_2}(s^*))$ if and only if
 \[
-\inf_{E \text{ measurable } V\text{-additive}} \frac{\Leb(K^* \triangle E)}{\Leb(K^*)} \ge \left(\sqrt{\chi} - \sqrt{\chi - 1}\right)^4,
+\left(\frac{\chi}{\chi - 1}\right)^r + \delta_{k_1,k_2}^{2r} > 2,
+\qquad
+\delta_{k_1,k_2} = \begin{cases}
+0 & \text{if } k_1 \text{ or } k_2 \text{ is odd}, \\
+1/\max(k_1, k_2) & \text{if both } k_1, k_2 \text{ are even}.
+\end{cases}
 \]
-together with an explicit bounded measurable set $E^* \neq K^*$ having the exact same four X-rays as $K^*$ along $V^\perp$.
-\item[(c)] When $k_1 = k_2 = k \in \N$ ($\chi = 1 + k^2$), specializing to $s = k$ and rescaling yields an explicit $4k + 4k$ \emph{integer} switching pair $(A_k, B_k) \subset \Z^2$ for $V(k) = \{(1,0),(0,1),(k,1),(-1,k)\}$ with
+\item[(c)] \emph{Exact two-sided $L^1$ sandwich for $k_1 = k_2 = k$:} When $k_1 = k_2 = k \in \N$ ($\chi = 1 + k^2$), $K^*$ is a rotated square $S(\phi^*)$ and the explicit $V(k)$-additive octagon $E_{\mathrm{oct}} = \{\max(|u|, |v|) + \tau \min(|u|, |v|) \le 2(\tau + 1)/(\tau + 2)\}$ gives the matching upper bound
+\[
+\tau^4 \le \inf_{E \text{ measurable } V(k)\text{-additive}} \frac{\Leb(S(\phi^*) \triangle E)}{\Leb(S(\phi^*))} \le \frac{\tau}{\tau + 2},
+\]
+where $\tau/(\tau + 2)$ is the exact minimum among all $90^\circ$-symmetric $V(k)$-additive octagons. For $V_4$ ($\chi = 5$, $\tau = \sqrt{5} - 2$), this yields
+\[
+161 - 72\sqrt{5} \approx 0.003106 \le \inf_{E \text{ measurable } V_4\text{-additive}} \frac{\Leb(S(\phi^*) \triangle E)}{\Leb(S(\phi^*))} \le 1 - \frac{2}{\sqrt{5}} \approx 0.105573.
+\]
+\item[(d)] \emph{Infinite integer lattice family:} When $k_1 = k_2 = k \in \N$, specializing to $s = k$ and rescaling yields an explicit $4k + 4k$ \emph{integer} switching pair $(A_k, B_k) \subset \Z^2$ for $V(k)$ with
 \[
 \max(|2kx+y|, |-x+2ky|) = \begin{cases}
 k(4k^2 + 1) & \text{for all } (x,y) \in A_k, \\
 k(4k^2 + 3) & \text{for all } (x,y) \in B_k.
 \end{cases}
 \]
-Hence both the rotated square $\{\max(|2kx+y|, |-x+2ky|) \le k(4k^2+2)\}$ and its convex lattice intersection with $\Z^2$ fail to be $V(k)$-additive for every $k \ge 1$.
+Hence both $\{\max(|2kx+y|, |-x+2ky|) \le k(4k^2+2)\}$ and its convex lattice intersection with $\Z^2$ fail to be $V(k)$-additive for every $k \ge 1$.
 \end{enumerate}
 \end{theorem}
 
-Finally, the planar obstruction lifts immediately to all higher dimensions $d \ge 2$ against $d + 2$ hyperplane ridge functions, and stands in sharp contrast with the positive representability of aligned squares and arbitrary ellipses.
+The planar obstruction also lifts cleanly to $\R^d$ ($d \ge 2$) against $d + 2$ hyperplane ridge functions, and contrasts sharply with explicit positive representations.
 
-\begin{theorem}[Higher-dimensional lifting to $\R^d$]\label{thm:highdim}
-For every integer $d \ge 2$, let $V_{4,d} \subset \R^d \setminus \{0\}$ consist of the four planar vectors $(1,0,0,\dots,0)$, $(0,1,0,\dots,0)$, $(2,1,0,\dots,0)$, and $(-1,2,0,\dots,0)$, together with the $d-2$ coordinate basis vectors $e_3, \dots, e_d$. Then neither the convex prism $K_0 \times [-1,1]^{d-2}$ nor the smooth real-analytic strictly convex body
+\begin{corollary}[Higher-dimensional lifting to $\R^d$]\label{cor:highdim}
+For every integer $d \ge 2$, let $V_{4,d} \subset \R^d \setminus \{0\}$ consist of the four planar vectors $(1,0,0,\dots,0)$, $(0,1,0,\dots,0)$, $(2,1,0,\dots,0)$, and $(-1,2,0,\dots,0)$, together with the $d-2$ coordinate basis vectors $e_3, \dots, e_d$. Neither the convex prism $K_0 \times [-1,1]^{d-2}$ nor the smooth real-analytic strictly convex body
 \[
 K_d = \left\{x \in \R^d : (4x_1 + x_2)^8 + (-x_1 + 4x_2)^8 + \sum_{j=3}^d x_j^8 \le 15 \cdot 10^9\right\}
 \]
-is $V_{4,d}$-additive, even up to $d$-dimensional Lebesgue measure zero. Specifically, for every measurable $V_{4,d}$-additive set $E \subset \R^d$,
+is $V_{4,d}$-additive, even up to $d$-dimensional Lebesgue measure zero. For every measurable $V_{4,d}$-additive set $E \subset \R^d$,
 \[
 \Vol_d\bigl((K_0 \times [-1,1]^{d-2}) \triangle E\bigr) \ge \frac{2^d}{17}, \qquad
 \Vol_d(K_d \triangle E) \ge \frac{1}{272}\,(2\eta_d)^{d-2},
 \]
 where $\eta_2 = 1$ and $\eta_d = \bigl(2 \cdot 10^8 / (d - 2)\bigr)^{1/8}$ for $d \ge 3$.
-\end{theorem}
+\end{corollary}
 
 \begin{proposition}[Positive contrast]\label{prop:positive}
 Let $V_4$ be given by~\eqref{eq:V4}.
 \begin{enumerate}
 \item[(a)] Every ellipse in $\R^2$ is $V$-additive for any three pairwise non-parallel directions $V$, and in particular is $V_4$-additive using only three of the four directions.
-\item[(b)] Every convex polygon whose facet normals belong to $V_4 \cup (-V_4)$ is $V_4$-additive.
+\item[(b)] Every convex polygon whose facet normals belong to $V_4 \cup (-V_4)$ (including polygons using only one sign of a normal $\pm v_j$) is $V_4$-additive.
 \item[(c)] A rotated square $S(\phi)$ is $V_4$-additive (using only two of the four ridge functions) at each of the four aligned orientations $\phi \in \{0,\; \arctan(1/2),\; \pi/4,\; \pi/4 + \arctan(1/2)\}$.
 \end{enumerate}
 \end{proposition}
 
-\section{Switching Obstruction Principle and Proof of Theorem~\texorpdfstring{\ref{thm:main1}}{1}}
+\section{Switching Obstruction, Proof of Theorem~\texorpdfstring{\ref{thm:main1}}{1}, and Structural Barriers}
 
-We first record the algebraic mechanism underlying all our refutations. Notably, the lemma works in any ordered additive commutative group $(G, +, 0, \le)$ and imposes no regularity hypothesis whatsoever on the univariate ridge functions.
+We first record the algebraic switching obstruction over any ordered additive commutative group $(G, +, 0, \le)$, requiring no measurability, continuity, or boundedness of the ridge functions.
 
 \begin{lemma}[Abstract switching obstruction]\label{lem:switching}
 Let $V = \{v_1, \dots, v_m\} \subset \R^d \setminus \{0\}$ and let $(G, +, 0, \le)$ be an ordered additive commutative group (for example, $G = \R$). Suppose $A, B \subset \R^d$ are nonempty finite multisets of equal cardinality such that for every $j \in \{1, \dots, m\}$, the projection multisets
@@ -203,11 +210,7 @@ coincide. Then there do not exist functions $f_1, \dots, f_m : \R \to G$ such th
 \end{lemma}
 
 \begin{proof}
-Suppose such functions $f_1, \dots, f_m : \R \to G$ exist. Since $\{\!\{\langle a, v_j \rangle : a \in A\}\!\} = \{\!\{\langle b, v_j \rangle : b \in B\}\!\}$ for each $j$, commutativity and associativity of addition in $G$ yield
-\[
-\sum_{a \in A} f_j(\langle a, v_j \rangle) = \sum_{b \in B} f_j(\langle b, v_j \rangle) \qquad (j = 1, \dots, m).
-\]
-Summing over $j = 1, \dots, m$ gives $\sum_{a \in A} F(a) = \sum_{b \in B} F(b)$. However, $F(a) \ge 0$ for all $a \in A$ implies $\sum_{a \in A} F(a) \ge 0$, whereas $F(b) < 0$ for all $b \in B$ and $B \neq \emptyset$ imply $\sum_{b \in B} F(b) < 0$, a contradiction.
+If such $f_1, \dots, f_m : \R \to G$ existed, then equality of projection multisets and commutativity of addition in $G$ would give $\sum_{a \in A} f_j(\langle a, v_j \rangle) = \sum_{b \in B} f_j(\langle b, v_j \rangle)$ for each $j = 1, \dots, m$. Summing over $j$ yields $\sum_{a \in A} F(a) = \sum_{b \in B} F(b)$. Yet $F(a) \ge 0$ on $A$ gives $\sum_{a \in A} F(a) \ge 0$, while $F(b) < 0$ on the nonempty set $B$ gives $\sum_{b \in B} F(b) < 0$, a contradiction.
 \end{proof}
 
 \begin{table}[t]
@@ -243,36 +246,24 @@ $B$ & $5$  & $-1$ & $9$   & $-7$  & $19$  & $-9$  & $19$ & $17{,}026{,}609{,}762
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[scale=0.62]
-  % Grid
+\begin{tikzpicture}[scale=0.60]
   \draw[step=1,gray!20,very thin] (-6,-6) grid (6,6);
   \draw[->,gray!60] (-6.2,0) -- (6.3,0) node[right,black,font=\footnotesize] {$x$};
   \draw[->,gray!60] (0,-6.2) -- (0,6.3) node[above,black,font=\footnotesize] {$y$};
 
-  % Rotated square K0: max(|4x+y|, |-x+4y|) <= 18
-  % Vertices satisfy (4x+y, -x+4y) = (+-18, +-18):
-  % x = (4u - v)/17, y = (u + 4v)/17
-  % (18,18) -> (54/17, 90/17) = (3.1765, 5.2941)
-  % (-18,18) -> (-90/17, 54/17) = (-5.2941, 3.1765)
-  % (-18,-18) -> (-54/17, -90/17) = (-3.1765, -5.2941)
-  % (18,-18) -> (90/17, -54/17) = (5.2941, -3.1765)
   \fill[blue!10,draw=blue!70!black,thick]
     (3.1765,5.2941) -- (-5.2941,3.1765) -- (-3.1765,-5.2941) -- (5.2941,-3.1765) -- cycle;
 
-  % Inner boundary norm = 17 (dashed)
   \draw[blue!45!black,dashed,thin]
     (3,5) -- (-5,3) -- (-3,-5) -- (5,-3) -- cycle;
 
-  % Points of A (filled blue circles)
   \foreach \x/\y in {-5/3,-4/-1,-3/-5,-1/4,1/-4,3/5,4/1,5/-3} {
     \fill[blue!75!black] (\x,\y) circle (3.2pt);
   }
-  % Points of B (hollow red squares)
   \foreach \x/\y in {-5/1,-4/-3,-3/4,-1/-5,1/5,3/-4,4/3,5/-1} {
     \fill[red!75!black] (\x-0.13,\y-0.13) rectangle (\x+0.13,\y+0.13);
   }
 
-  % Legend
   \node[anchor=west,font=\footnotesize] at (6.7,3.0) {\textcolor{blue!75!black}{$\bullet$} $A$ ($\max(|u|,|v|) = 17$)};
   \node[anchor=west,font=\footnotesize] at (6.7,2.0) {\textcolor{red!75!black}{$\blacksquare$} $B$ ($\max(|u|,|v|) = 19$)};
   \node[anchor=west,font=\footnotesize] at (6.7,1.0) {\textcolor{blue!70!black}{\rule[2.2pt]{10pt}{1.1pt}} $\partial K_0$ ($\max(|u|,|v|) = 18$)};
@@ -280,40 +271,55 @@ $B$ & $5$  & $-1$ & $9$   & $-7$  & $19$  & $-9$  & $19$ & $17{,}026{,}609{,}762
   \node[anchor=west,font=\footnotesize] at (6.7,-1.2) {Same projections along};
   \node[anchor=west,font=\footnotesize] at (6.7,-2.0) {$(1,0), (0,1), (2,1), (-1,2)$};
 \end{tikzpicture}
-\caption{Geometric configuration of the $8+8$ integer switching pair $(A, B)$ and the separating rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$. The eight points of $A$ are the four vertices and four edge midpoints of the concentric square of radius $17$, whereas all eight points of $B$ lie strictly outside $K_0$ at radius $19$.}
+\caption{Geometric configuration of the $8+8$ integer switching pair $(A, B)$ and the separating rotated square $K_0 = \{\max(|4x+y|, |-x+4y|) \le 18\}$. Note that $A$ lies strictly inside $\conv(B)$ while $B$ lies strictly outside $\conv(A)$: one-sided convex separation coexists with the absence of any Gardner and McMullen $U$-polygon.}
 \label{fig:dg88}
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main1}]
-Table~\ref{tab:dg88} lists all sixteen points of $A$ and $B$ together with their inner products along $v_1 = (1,0)$, $v_2 = (0,1)$, $v_3 = (2,1)$, and $v_4 = (-1,2)$. Direct inspection confirms that the sixteen points are pairwise distinct and that the sorted projection multisets coincide identically on $A$ and $B$:
+Table~\ref{tab:dg88} records all sixteen points of $A$ and $B$ and their inner products along $V_4$. Direct inspection confirms pairwise distinctness and exact equality of projection multisets:
 \begin{align*}
 \langle A, v_1 \rangle = \langle B, v_1 \rangle &= \{-5, -4, -3, -1, 1, 3, 4, 5\}, \\
 \langle A, v_2 \rangle = \langle B, v_2 \rangle &= \{-5, -4, -3, -1, 1, 3, 4, 5\}, \\
 \langle A, v_3 \rangle = \langle B, v_3 \rangle &= \{-11, -9, -7, -2, 2, 7, 9, 11\}, \\
 \langle A, v_4 \rangle = \langle B, v_4 \rangle &= \{-11, -9, -7, -2, 2, 7, 9, 11\}.
 \end{align*}
-In the rotated orthogonal coordinates $(u, v) = (4x + y, -x + 4y)$, Table~\ref{tab:dg88} shows that $A$ maps to the four corners $(\pm 17, \pm 17)$ and four edge midpoints $(\pm 17, 0), (0, \pm 17)$ of the square $\max(|u|, |v|) \le 17$, whereas $B$ maps to the eight points $\{(\pm 19, \pm 9), (\pm 19, \mp 8), (\pm 8, \mp 19), (\pm 9, \pm 19)\}$ (with the exact signs in Table~\ref{tab:dg88}), all satisfying $\max(|u|, |v|) = 19$ and $\min(|u|, |v|) \ge 8$. Figure~\ref{fig:dg88} depicts this geometry.
+In the rotated orthogonal coordinates $(u, v) = (4x + y, -x + 4y)$, $A$ maps to the four corners $(\pm 17, \pm 17)$ and four edge midpoints $(\pm 17, 0), (0, \pm 17)$ of $[-17, 17]^2$, while $B$ maps to eight points with $\max(|u|, |v|) = 19$ and $\min(|u|, |v|) \in \{8, 9\}$ (Figure~\ref{fig:dg88}).
 
-For part~(a), if $K \subset \R^2$ is any set with $A \subset K$ and $B \cap K = \emptyset$, and if $K = \{x \in \R^2 : \sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0\}$, then $F(a) \ge 0$ for all $a \in A$ and $F(b) < 0$ for all $b \in B$, contradicting Lemma~\ref{lem:switching}. For the rotated square $K_0 = \{\max(|u|,|v|) \le 18\}$, we have $17 \le 18 < 19$, so $A \subset K_0$ and $B \cap K_0 = \emptyset$. For the smooth real-analytic strictly convex body $K^{(2r)} = \{u^{2r} + v^{2r} \le C_r\}$ ($r \ge 4$), we have
-\[
-\max_{a \in A}(u(a)^{2r} + v(a)^{2r}) = 2 \cdot 17^{2r}, \qquad
-\min_{b \in B}(u(b)^{2r} + v(b)^{2r}) = 19^{2r} + 8^{2r}.
-\]
-At $r = 4$, exact integer arithmetic gives $2 \cdot 17^8 = 13{,}951{,}514{,}882 < 16{,}983{,}563{,}041 = 19^8 < 17{,}000{,}340{,}257 = 19^8 + 8^8$, so $C_4 = 15 \cdot 10^9$ strictly separates $A$ from $B$. For every $r \ge 4$, multiplying $2 \cdot 17^8 < 19^8$ by $(19/17)^{2(r-4)} \ge 1$ yields $2 \cdot 17^{2r} < 19^{2r} < 19^{2r} + 8^{2r}$. (By contrast, $r = 3$ is sharp: $2 \cdot 17^6 = 48{,}275{,}138 > 47{,}308{,}025 = 19^6 + 8^6$, so $L_6$ does not separate this integer pair.)
+For part~(a), observe first that $V_4$-additivity is invariant under positive dilations: if $K = \{x : \sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0\}$ and $\lambda > 0$, then $\lambda K = \{x : \sum_{j=1}^4 f_j(\lambda^{-1}\langle x, v_j \rangle) \ge 0\}$ is also $V_4$-additive. Hence if $A \subset \lambda K$ and $B \cap (\lambda K) = \emptyset$ for some $\lambda > 0$, Lemma~\ref{lem:switching} implies that $\lambda K$ and therefore $K$ cannot be $V_4$-additive. For $K_0 = \{\max(|u|,|v|) \le 18\}$, we have $17 \le 18 < 19$ (with $\lambda = 1$). For $K^{(2r)}_C = \{u^{2r} + v^{2r} \le C\}$ with integer $r \ge 4$ and any $C > 0$, we have $\max_{a \in A}(u(a)^{2r} + v(a)^{2r}) = 2 \cdot 17^{2r}$ and $\min_{b \in B}(u(b)^{2r} + v(b)^{2r}) = 19^{2r} + 8^{2r}$. At $r = 4$, exact integer arithmetic gives $2 \cdot 17^8 = 13{,}951{,}514{,}882 < 16{,}983{,}563{,}041 = 19^8 < 17{,}000{,}340{,}257 = 19^8 + 8^8$. For every $r \ge 4$, multiplying $2 \cdot 17^8 < 19^8$ by $(19/17)^{2(r-4)} \ge 1$ yields $2 \cdot 17^{2r} < 19^{2r} < 19^{2r} + 8^{2r}$. Choosing any $C_r \in (2 \cdot 17^{2r}, 19^{2r} + 8^{2r})$ (e.g., $C_4 = 15 \cdot 10^9$) and setting $\lambda = (C_r / C)^{1/(2r)} > 0$ gives $\lambda K^{(2r)}_C = K^{(2r)}_{C_r}$, which contains $A$ and is disjoint from $B$. (By contrast, $r = 3$ does not separate $(A, B)$ since $2 \cdot 17^6 = 48{,}275{,}138 > 47{,}308{,}025 = 19^6 + 8^6$.)
 
-For part~(b), $F_0 = K_0 \cap \Z^2$ is a finite convex lattice set containing $A$ and disjoint from $B$. Since $V_4$ has cross-ratio $5 \notin \{4/3, 3/2, 2, 3, 4\}$, $F_0$ is uniquely determined among convex lattice sets by its discrete X-rays in $V_4$~\cite{GardnerGritzmann1997}, yet Lemma~\ref{lem:switching} prevents any $V_4$-additive representation on $\Z^2$.
+For part~(b), $F_0 = K_0 \cap \Z^2$ is a finite convex lattice set containing $A$ and disjoint from $B$. Since $V_4$ has cross-ratio $5 \notin \{4/3, 3/2, 2, 3, 4\}$, $F_0$ is uniquely determined among convex lattice sets by its four discrete X-rays~\cite{GardnerGritzmann1997}, yet Lemma~\ref{lem:switching} rules out any $V_4$-additive representation.
 
-For part~(c), translating $(A, B)$ by $(5,5)$ into the nonnegative orthant yields the polynomial $P(x,y) = \sum_{(a,b) \in A} x^{a+5} y^{b+5} - \sum_{(a,b) \in B} x^{a+5} y^{b+5}$. Since $A$ and $B$ have identical projections along $v_1, v_2, v_3, v_4$, the polynomial $P$ is divisible in $\Z[x,y]$ by the four primitive line-difference factors $y - 1$, $x - 1$, $y^2 - x$, and $x^2 y - 1$ corresponding to the orthogonal directions $(0,1)$, $(1,0)$, $(-1,2)$, and $(2,1)$. Exact polynomial division in $\Z[x,y]$ yields zero remainder and the $24$-term quotient
+For part~(c), translating $(A, B)$ by $(5,5)$ gives $P(x,y) = \sum_{(a,b) \in A} x^{a+5} y^{b+5} - \sum_{(a,b) \in B} x^{a+5} y^{b+5}$. Exact division in $\Z[x,y]$ by $D_{V_4}(x,y) = (x - 1)(y - 1)(y^2 - x)(x^2 y - 1)$ leaves remainder $0$ and the $24$-term $\{0,1\}$-quotient
 \begin{align*}
 Q(x,y) &= x^6(y^2 + y) + x^5(y^6 + y^5 + y^4 + y^3 + y^2 + y) + x^4(y^6 + y^5 + y) \\
-&\quad + x^3(y^5 + y) + x^2(y^5 + y + 1) + x(y^5 + y^4 + y^3 + y^2 + y + 1) + y^5 + y^4.
+&\quad + x^3(y^5 + y) + x^2(y^5 + y + 1) + x(y^5 + y^4 + y^3 + y^2 + y + 1) + y^5 + y^4,
 \end{align*}
-Every nonzero coefficient of $Q$ equals $1$; its exponent set is invariant under $(i,j) \mapsto (6-i, 6-j)$ and completely avoids the central $3 \times 3$ block $\{2,3,4\}^2$.
+whose support is invariant under $(i,j) \mapsto (6 - i, 6 - j)$ and avoids the empty $3 \times 3$ center $\{2,3,4\}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barriers}]
+For part~(a), let $V = \{v_1, \dots, v_m\} \subset \R^2 \setminus \{0\}$ consist of $m$ pairwise non-parallel vectors, and write $v_j = (\alpha_j, \beta_j)$. By linearity it suffices to prove $\int p\, d\mu = 0$ for every homogeneous polynomial $p$ of degree $d \in \{0, 1, \dots, m - 1\}$. For fixed $d \le m - 1$, pick $d + 1$ vectors from $V$ (relabeled $v_1, \dots, v_{d+1}$). Since they are pairwise non-parallel, after a rotation if needed we may assume $\alpha_j \neq 0$ for all $1 \le j \le d + 1$, so the slopes $\gamma_j = \beta_j / \alpha_j$ are pairwise distinct. Expanding $\langle (x, y), v_j \rangle^d = \alpha_j^d \sum_{r=0}^d \binom{d}{r} \gamma_j^r x^{d-r} y^r$, the coefficient matrix of $\{\langle (x,y), v_j \rangle^d\}_{j=1}^{d+1}$ in the monomial basis $\{x^{d-r} y^r\}_{r=0}^d$ has determinant
+\[
+\left(\prod_{j=1}^{d+1} \alpha_j^d\right) \left(\prod_{r=0}^d \binom{d}{r}\right) \prod_{1 \le i < j \le d+1} (\gamma_j - \gamma_i) \neq 0.
+\]
+Hence every homogeneous polynomial $p$ of degree $d \le m - 1$ is a linear combination $p(x,y) = \sum_{j=1}^{d+1} c_j \langle (x,y), v_j \rangle^d$. Because $X_{v_j^\perp}(\mu) = 0$, the pushforward of $\mu$ under $(x,y) \mapsto \langle (x,y), v_j \rangle$ is the zero measure, so $\int \langle (x,y), v_j \rangle^d\, d\mu = 0$ for each $j$, giving $\int p\, d\mu = 0$. On $(A, B)$ of Theorem~\ref{thm:main1}, direct summation confirms all ten moments $\sum_A x^a y^b = \sum_B x^a y^b$ for $a + b \le 3$, whereas $\sum_{a \in A}(u(a)^4 + v(a)^4) = 4(2 \cdot 17^4) + 4(17^4) = 12 \cdot 17^4 = 1{,}002{,}252$ and $\sum_{b \in B}(u(b)^4 + v(b)^4) = 4(19^4 + 9^4) + 4(19^4 + 8^4) = 1{,}085{,}196$.
+
+For part~(b), suppose $(A_4, B_4) \subset \R^2$ is a $V(t)$-balanced $4+4$ switching pair with $A_4 \cap B_4 = \emptyset$ in which both $A_4$ and $B_4$ are invariant under the $90^\circ$ rotation $R(x,y) = (-y, x)$. Since $|A_4| = |B_4| = 4$ and $0 \notin A_4 \cap B_4$, each set is a single $90^\circ$ orbit: $A_4 = \{\pm(x, y), \pm(-y, x)\}$ and $B_4 = \{\pm(x', y'), \pm(-y', x')\}$ for some nonzero $(x, y), (x', y') \in \R^2$. Equality of projections along $v_1 = (1,0)$ gives $\{\pm x, \pm y\} = \{\pm x', \pm y'\}$. Replacing $(x', y')$ by a $90^\circ$ rotation of itself if needed, we have either $(x', y') = (x, y)$ (contradicting $A_4 \cap B_4 = \emptyset$) or $(x', y') = (x, -y)$. In the latter case, the projections along $v_3 = (t, 1)$ are
+\[
+\langle A_4, v_3 \rangle = \{\pm(tx + y),\; \pm(-ty + x)\}, \qquad
+\langle B_4, v_3 \rangle = \{\pm(tx - y),\; \pm(ty + x)\}.
+\]
+Equality of these multisets forces either $(tx + y)^2 = (tx - y)^2$ or $(tx + y)^2 = (x + ty)^2$. Using the exact identities
+\[
+(tx + y)^2 - (tx - y)^2 = 4 t x y, \qquad
+(tx + y)^2 - (x + ty)^2 = (t^2 - 1)(x^2 - y^2),
+\]
+and the hypothesis $t > 1$, we deduce $x = 0$, $y = 0$, $x = y$, or $x = -y$. In all four cases, the orbit $A_4 = \{\pm(x,y), \pm(-y,x)\}$ is reflection-invariant, so $B_4 = A_4$, contradicting disjointness. Finally, expanding $D_{V_4}(x,y) = (x-1)(y-1)(y^2-x)(x^2 y - 1)$ directly yields exactly $8$ monomials with coefficient $+1$ and $8$ monomials with coefficient $-1$.
 \end{proof}
 
 \section{Quantitative \texorpdfstring{$L^1$}{L1} Deficit, Measurable Non-Uniqueness, and \texorpdfstring{$C_c^\infty$}{Smooth} Ghosts}
 
-We next establish the general translation-averaging lemma that upgrades any strictly separated finite switching pair to a quantitative $L^1$ distance lower bound, a measurable non-uniqueness counterexample, and a smooth compactly supported X-ray ghost.
+We next prove the translation-averaging lemma underlying Theorems~\ref{thm:quant} and~\ref{thm:universal} and Corollary~\ref{cor:highdim}.
 
 \begin{lemma}[Translation-averaging $L^1$ obstruction]\label{lem:transavg}
 Let $V = \{v_1, \dots, v_m\} \subset \R^d \setminus \{0\}$, let $(A, B)$ be a nonempty finite $V$-balanced switching pair in $\R^d$ of size $|A| = |B| = N$, and let $K \subset \R^d$ be a measurable set. Suppose $\Omega \subset \R^d$ is a bounded open set of positive $d$-dimensional Lebesgue measure $\Vol_d(\Omega) > 0$ such that:
@@ -325,277 +331,234 @@ Then:
 \begin{enumerate}
 \item[(a)] For every measurable $V$-additive set $E = \{x \in \R^d : \sum_{j=1}^m f_j(\langle x, v_j \rangle) \ge 0\}$ (with arbitrary $f_1, \dots, f_m : \R \to \R$ such that $E$ is measurable), $\Vol_d(K \triangle E) \ge \Vol_d(\Omega)$.
 \item[(b)] The measurable set $E_* = (K \setminus \bigcup_{a \in A}(a + \Omega)) \cup \bigcup_{b \in B}(b + \Omega)$ satisfies $\Vol_d(K \triangle E_*) = 2N\Vol_d(\Omega) > 0$ and has identical hyperplane projections $\int_{\langle x, v_j \rangle = c} \mathbf{1}_{E_*} = \int_{\langle x, v_j \rangle = c} \mathbf{1}_K$ for every $j \in \{1, \dots, m\}$ and every $c \in \R$.
-\item[(c)] For any nonnegative $\psi \in C_c^\infty(\Omega)$ with $\int_{\R^d} \psi = 1$, the function $g(x) = \sum_{a \in A} \psi(x - a) - \sum_{b \in B} \psi(x - b)$ lies in $C_c^\infty(\R^d)$, satisfies $\int_{\langle x, v_j \rangle = c} g = 0$ for all $j$ and $c$, has $g \ge 0$ on $K$ and $g \le 0$ on $\R^d \setminus K$, and obeys $\int_K g = N$.
+\item[(c)] For any nonnegative $\psi \in C_c^\infty(\Omega)$ with $\int_{\R^d} \psi = 1$, the function $g(x) = \sum_{a \in A} \psi(x - a) - \sum_{b \in B} \psi(x - b)$ lies in $C_c^\infty(\R^d)$, satisfies $\int_{\langle x, v_j \rangle = c} g = 0$ for all $j$ and $c$, has $g \ge 0$ on $K$ and $g \le 0$ on $\R^d \setminus K$, and obeys $\int_K g = N$. Consequently, there do not exist $f_1, \dots, f_m \in L^1_{\mathrm{loc}}(\R)$ such that $F(x) = \sum_{j=1}^m f_j(\langle x, v_j \rangle)$ satisfies $F \ge 0$ a.e.\ on $K$ and $F < 0$ a.e.\ on $\R^d \setminus K$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For part~(a), let $E = \{x \in \R^d : F(x) \ge 0\}$ with $F(x) = \sum_{j=1}^m f_j(\langle x, v_j \rangle)$ be measurable. For each $t \in \Omega$, the translated pair $(A + t, B + t)$ is still $V$-balanced because $\langle a + t, v_j \rangle = \langle a, v_j \rangle + \langle t, v_j \rangle$ shifts both projection multisets by the same constant $\langle t, v_j \rangle$. By Lemma~\ref{lem:switching}, it is impossible that $A + t \subset E$ and $(B + t) \cap E = \emptyset$ simultaneously. By hypothesis~(i), $A + t \subset K$ and $(B + t) \cap K = \emptyset$. Therefore, for every $t \in \Omega$, at least one point $p + t$ ($p \in A \cup B$) lies in $K \triangle E$, which gives the pointwise inequality
-\[
-\sum_{p \in A \cup B} \mathbf{1}_{K \triangle E}(p + t) \ge 1 \qquad \text{for all } t \in \Omega.
-\]
-Integrating over $t \in \Omega$ and invoking the pairwise disjointness~(ii) yields
+For part~(a), let $E = \{x \in \R^d : F(x) \ge 0\}$ with $F(x) = \sum_{j=1}^m f_j(\langle x, v_j \rangle)$ be measurable. For every $t \in \Omega$, the shifted pair $(A + t, B + t)$ remains $V$-balanced, so Lemma~\ref{lem:switching} forbids $A + t \subset E$ and $(B + t) \cap E = \emptyset$ simultaneously. By~(i), $A + t \subset K$ and $(B + t) \cap K = \emptyset$. Hence for every $t \in \Omega$, at least one point $p + t$ ($p \in A \cup B$) lies in $K \triangle E$, giving $\sum_{p \in A \cup B} \mathbf{1}_{K \triangle E}(p + t) \ge 1$. Integrating over $t \in \Omega$ and applying~(ii) yields
 \[
 \Vol_d(\Omega) \le \sum_{p \in A \cup B} \int_{\Omega} \mathbf{1}_{K \triangle E}(p + t)\, dt
 = \sum_{p \in A \cup B} \Vol_d\bigl((K \triangle E) \cap (p + \Omega)\bigr)
 \le \Vol_d(K \triangle E).
 \]
 
-For part~(b), by~(i) and~(ii) we have the exact indicator identity
-\[
-\mathbf{1}_{K} - \mathbf{1}_{E_*} = \sum_{a \in A} \mathbf{1}_{a + \Omega} - \sum_{b \in B} \mathbf{1}_{b + \Omega}.
-\]
-The $2N$ terms have pairwise disjoint supports, so $\Vol_d(K \triangle E_*) = 2N\Vol_d(\Omega)$. For any $j \in \{1, \dots, m\}$ and $c \in \R$, each integral $\int_{\langle x, v_j \rangle = c} \mathbf{1}_{p + \Omega}$ depends on $p$ solely through $\langle p, v_j \rangle$ (by translation invariance of $(d-1)$-dimensional Hausdorff measure on the hyperplane $\langle x, v_j \rangle = c$). Because $\{\!\{\langle a, v_j \rangle : a \in A\}\!\} = \{\!\{\langle b, v_j \rangle : b \in B\}\!\}$, the sums cancel identically.
+For part~(b), hypotheses~(i) and~(ii) give $\mathbf{1}_{K} - \mathbf{1}_{E_*} = \sum_{a \in A} \mathbf{1}_{a + \Omega} - \sum_{b \in B} \mathbf{1}_{b + \Omega}$ with pairwise disjoint supports, so $\Vol_d(K \triangle E_*) = 2N\Vol_d(\Omega)$. For each $j$ and $c \in \R$, $\int_{\langle x, v_j \rangle = c} \mathbf{1}_{p + \Omega}$ depends on $p$ solely through $\langle p, v_j \rangle$ by translation invariance of $(d-1)$-dimensional Hausdorff measure on hyperplanes orthogonal to $v_j$, so $V$-balance gives exact cancellation.
 
-Part~(c) follows by the exact same translation-invariance cancellation of $\psi(\cdot - p)$ on hyperplanes $\langle x, v_j \rangle = c$, while~(i) and~(ii) imply $\supp(g_+) \subset A + \Omega \subset K$, $\supp(g_-) \subset B + \Omega \subset \R^d \setminus K$, and $\int_K g = \sum_{a \in A} \int \psi(x - a)\, dx = N$.
+For part~(c), the same translation-invariance cancellation gives $\int_{\langle x, v_j \rangle = c} g = 0$ for all $j$ and $c$, while~(i) and~(ii) give $\supp(g_+) \subset A + \Omega \subset K$, $\supp(g_-) \subset B + \Omega \subset \R^d \setminus K$, and $\int_K g = N$. Now suppose $f_1, \dots, f_m \in L^1_{\mathrm{loc}}(\R)$ satisfy $F(x) = \sum_{j=1}^m f_j(\langle x, v_j \rangle) \ge 0$ a.e.\ on $K$ and $F(x) < 0$ a.e.\ on $\R^d \setminus K$. Since $g \in C_c^\infty(\R^d)$ is bounded and compactly supported, each product $g(x) f_j(\langle x, v_j \rangle)$ lies in $L^1(\R^d)$. Disintegrating Lebesgue measure along the hyperplanes $\langle x, v_j \rangle = c$ via Fubini's theorem gives
+\[
+\int_{\R^d} g(x)\, f_j(\langle x, v_j \rangle)\, dx
+= \frac{1}{\|v_j\|} \int_{\R} f_j(c) \left(\int_{\langle x, v_j \rangle = c} g(x)\, d\mathcal{H}^{d-1}(x)\right) dc = 0
+\]
+for every $j = 1, \dots, m$, whence $\int_{\R^d} g(x) F(x)\, dx = 0$. On the other hand, $g(x) F(x) \ge 0$ a.e.\ on $\R^d$ because $g \ge 0, F \ge 0$ a.e.\ on $K$ and $g \le 0, F < 0$ a.e.\ on $\R^d \setminus K$; furthermore, on the open set $\{g < 0\} \subset \R^d \setminus K$ (which has positive measure because $\int_{\R^d \setminus K} g = -N < 0$), we have $g(x) F(x) > 0$ a.e., forcing $\int_{\R^d} g(x) F(x)\, dx > 0$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:quant}]
-Consider the invertible linear map $T(x, y) = (4x + y, -x + 4y)$, whose Jacobian determinant is $|\det T| = 17$. Under $T$, the rotated square $K_0$ maps to $[-18, 18]^2$ (so $\Leb(K_0) = 36^2 / 17 = 1296/17$) and $\Omega_1 = T^{-1}((-1, 1)^2)$ has area $\Leb(\Omega_1) = 2^2 / 17 = 4/17$.
-For any $a \in A$ and $t \in \Omega_1$, $\|T(a + t)\|_\infty \le \|T(a)\|_\infty + \|T(t)\|_\infty < 17 + 1 = 18$, so $a + \Omega_1 \subset K_0$. For any $b \in B$ and $t \in \Omega_1$, $\|T(b + t)\|_\infty \ge \|T(b)\|_\infty - \|T(t)\|_\infty > 19 - 1 = 18$, so $(b + \Omega_1) \cap K_0 = \emptyset$. Moreover, inspecting the sixteen points $T(A \cup B)$ in Table~\ref{tab:dg88}, the minimum $L_\infty$ distance between any two distinct points of $T(A \cup B)$ is
-\[
-\min_{p \neq q \in A \cup B} \|T(p) - T(q)\|_\infty = 8 \ge 2
-\]
-(attained, for example, between $(-17, 0)$ and $(-19, -8)$). Hence the sixteen open boxes $T(p) + (-1,1)^2$ are pairwise disjoint, and so are their preimages $p + \Omega_1$. Applying Lemma~\ref{lem:transavg} with $N = 8$ gives $\Leb(K_0 \triangle E) \ge 4/17$, relative deficit $(4/17)/(1296/17) = 1/324$, measurable non-uniqueness set $E_0$ with $\Leb(K_0 \triangle E_0) = 16 \cdot (4/17) = 64/17$, and smooth ghost $g \in C_c^\infty(\R^2) \cap \ker X_{V_4}$ with $\int_{K_0} g = 8$.
+Consider $T(x, y) = (4x + y, -x + 4y)$, with $|\det T| = 17$. Under $T$, $K_0 = T^{-1}([-18, 18]^2)$ has area $36^2 / 17 = 1296/17$, and $\Omega_1 = T^{-1}((-1, 1)^2)$ has area $4/17$. For $a \in A$ and $t \in \Omega_1$, $\|T(a + t)\|_\infty < 17 + 1 = 18$, so $a + \Omega_1 \subset K_0$; for $b \in B$ and $t \in \Omega_1$, $\|T(b + t)\|_\infty > 19 - 1 = 18$, so $(b + \Omega_1) \cap K_0 = \emptyset$. From Table~\ref{tab:dg88}, the minimum $L_\infty$ distance between distinct points of $T(A \cup B)$ is $8 \ge 2$, so the sixteen open boxes $p + \Omega_1$ are pairwise disjoint. Lemma~\ref{lem:transavg} with $N = 8$ yields $\Leb(K_0 \triangle E) \ge 4/17$, relative deficit $(4/17)/(1296/17) = 1/324$, measurable non-uniqueness set $E_0$ with $\Leb(K_0 \triangle E_0) = 64/17$, and the smooth ghost obstruction of part~(d).
 \end{proof}
 
-\section{Universal Cross-Ratio Family and Angular Continuum}
+\section{Universal Cross-Ratio Family and Exact Two-Sided \texorpdfstring{$L^1$}{L1} Bounds}
 
-We first record the $GL_2(\R)$ normal form and cross-ratio involution for four directions in the plane.
+We first record the $GL_2(\R)$ normal form and cross-ratio involution for four directions.
 
 \begin{lemma}[Cross-ratio reduction and involution]\label{lem:cr}
 Let $V = \{v_1, v_2, v_3, v_4\} \subset \R^2 \setminus \{0\}$ consist of four pairwise non-parallel vectors.
 \begin{enumerate}
-\item[(a)] After reordering $V$ so that the lines spanned by $v_1, v_2$ separate the lines spanned by $v_3, v_4$ in $\mathbb{RP}^1$, there exists an invertible linear map $M \in GL_2(\R)$ and a unique $t > 0$ such that the lines spanned by $M^T v_1, M^T v_2, M^T v_3, M^T v_4$ are precisely those of the canonical quadruple $V(t) = \{(1,0), (0,1), (t,1), (-1,t)\}$. The ordered cross-ratio of the slopes $(m_2, m_3; m_1, m_4) = (\infty, 1/t; 0, -t)$ equals $\chi = 1 + t^2 \in (1, \infty)$.
-\item[(b)] Reordering the four directions via the transposition swapping the second and fourth entries sends $\chi$ to $\chi' = \chi / (\chi - 1) \in (1, \infty)$. In particular, if $\chi = 1 + 1/m$ for $m \in \N$, then $\chi' = 1 + m \in \Z_{\ge 2}$.
-\item[(c)] If $M \in GL_2(\R)$, then a set $K \subset \R^2$ is $V$-additive if and only if $M^{-1} K$ is $(M^T V)$-additive, and the relative $L^1$ deficit $\inf_{E \text{ is } V\text{-additive}} \Leb(K \triangle E)/\Leb(K)$ is invariant under $GL_2(\R)$ and under rescaling individual vectors of $V$.
+\item[(a)] After reordering $V$ so that the lines spanned by $v_1, v_2$ separate those spanned by $v_3, v_4$ in $\mathbb{RP}^1$, there exist $M \in GL_2(\R)$ and a unique $t > 0$ such that the lines spanned by $M^T v_1, \dots, M^T v_4$ are those of $V(t) = \{(1,0), (0,1), (t,1), (-1,t)\}$. The ordered cross-ratio of slopes $(m_2, m_3; m_1, m_4) = (\infty, 1/t; 0, -t)$ equals $\chi = 1 + t^2 \in (1, \infty)$.
+\item[(b)] Swapping the second and fourth entries sends $\chi$ to $\chi' = \chi / (\chi - 1) \in (1, \infty)$; in particular, $\chi = 1 + 1/m$ ($m \in \N$) maps to $\chi' = 1 + m \in \Z_{\ge 2}$.
+\item[(c)] For any $M \in GL_2(\R)$, $K \subset \R^2$ is $V$-additive if and only if $M^{-1} K$ is $(M^T V)$-additive, and the relative $L^1$ deficit $\inf_{E \text{ is } V\text{-additive}} \Leb(K \triangle E)/\Leb(K)$ is invariant under $GL_2(\R)$ and under rescaling individual vectors of $V$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For part~(a), pick $L \in GL_2(\R)$ such that $L^T v_1 = (1,0)$ and $L^T v_2 = (0,1)$; then $L^T v_3 = (a, b)$ and $L^T v_4 = (c, d)$ with $a,b,c,d \neq 0$ and $ad - bc \neq 0$. Because $v_1, v_2$ separate $v_3, v_4$ in $\mathbb{RP}^1$, the slopes $b/a$ and $d/c$ have opposite signs; replacing $v_3, v_4$ by their negatives if needed, we may assume $a, b, d > 0$ and $c < 0$, so $-ad/(bc) > 0$. Composing with the diagonal scaling $D = \operatorname{diag}(\alpha, 1)$ where $\alpha = \sqrt{-bd/(ac)} > 0$ maps $L^T v_1, L^T v_2$ to multiples of $(1,0), (0,1)$, and maps the slopes of $L^T v_3, L^T v_4$ to $b/(\alpha a) = 1/t$ and $d/(\alpha c) = -t$, where $t = \sqrt{-ad/(bc)} > 0$. The cross-ratio of slopes $(\infty, 1/t; 0, -t)$ is
-\[
-\lim_{m_2 \to \infty} \frac{(m_2 - 0)(1/t - (-t))}{(m_2 - (-t))(1/t - 0)} = \frac{1/t + t}{1/t} = 1 + t^2.
-\]
-For part~(b), for any four distinct projective points $(a,b;c,d) = \frac{(a-c)(b-d)}{(a-d)(b-c)} = \chi$, swapping $b$ and $d$ gives
-\[
-(a,d;c,b) = \frac{(a-c)(d-b)}{(a-b)(d-c)} = \frac{\chi}{\chi - 1},
-\]
-since $(a-c)(b-d) - (a-d)(b-c) = (a-b)(d-c)$. When $\chi = 1 + 1/m$, $\chi/(\chi - 1) = (1 + 1/m)/(1/m) = 1 + m$.
-Part~(c) follows immediately from $\langle x, v_j \rangle = \langle M^{-1} x, M^T v_j \rangle$ and the cancellation of $|\det M|$ in $\Leb(M^{-1}(K \triangle E)) / \Leb(M^{-1} K)$.
+Choose $L \in GL_2(\R)$ with $L^T v_1 = (1,0)$ and $L^T v_2 = (0,1)$, so $L^T v_3 = (a, b)$ and $L^T v_4 = (c, d)$ with $a,b,c,d \neq 0$ and $ad - bc \neq 0$. Separation in $\mathbb{RP}^1$ ensures $b/a$ and $d/c$ have opposite signs; replacing $v_3, v_4$ by their negatives if needed gives $a,b,d > 0$ and $c < 0$, so $-ad/(bc) > 0$. Setting $D = \operatorname{diag}(\alpha, 1)$ with $\alpha = \sqrt{-bd/(ac)}$ sends the slopes of $L^T v_3, L^T v_4$ to $1/t$ and $-t$ where $t = \sqrt{-ad/(bc)}$, giving cross-ratio $\lim_{m_2 \to \infty} \frac{(m_2 - 0)(1/t + t)}{(m_2 + t)(1/t - 0)} = 1 + t^2$. Part~(b) follows from $(a,d;c,b) = \frac{(a-c)(d-b)}{(a-b)(d-c)} = \frac{\chi}{\chi - 1}$ for $\chi = (a,b;c,d)$, and part~(c) follows from $\langle x, v_j \rangle = \langle M^{-1} x, M^T v_j \rangle$ and cancellation of $|\det M|$.
 \end{proof}
 
-We now construct the general rectangular zigzag family for all $(k_1, k_2) \in \N^2$ and $s > 0$, proving Theorems~\ref{thm:angular} and~\ref{thm:universal} simultaneously.
-
-\begin{proof}[Proof of Theorems~\ref{thm:angular} and~\ref{thm:universal}]
-Fix integers $k_1, k_2 \ge 1$ and a real parameter $s > 0$. Set
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Fix positive integers $k_1, k_2 \in \N$ and $s > 0$. Set
 \[
 t = \sqrt{k_1 k_2}, \qquad \chi = 1 + k_1 k_2 = 1 + t^2, \qquad a_1 = \sqrt{k_2}, \qquad a_2 = \sqrt{k_1},
 \]
-so that the fundamental coupling identities $k_1 a_1 = a_2 t$ and $k_2 a_2 = a_1 t$ hold. Define the two corner points
+so that $k_1 a_1 = a_2 t$ and $k_2 a_2 = a_1 t$. Define the two corner points
 \begin{align*}
 (x_0, y_0) &= \left(\frac{k_1 a_1 + k_2 a_2(s + t)}{2},\; \frac{-k_1 a_1(s + t) + k_2 a_2}{2}\right), \\
-(x_1, y_1) &= (x_0 - k_1 a_1,\; y_0 + k_1 a_1(s + t)) = \left(\frac{-k_1 a_1 + k_2 a_2(s + t)}{2},\; \frac{k_1 a_1(s + t) + k_2 a_2}{2}\right).
+(x_1, y_1) &= \left(\frac{-k_1 a_1 + k_2 a_2(s + t)}{2},\; \frac{k_1 a_1(s + t) + k_2 a_2}{2}\right),
 \end{align*}
-For $j \in \{0, \dots, k_1 - 1\}$ on the right edge and $j \in \{0, \dots, k_2 - 1\}$ on the top edge, define
+and for $0 \le j < k_1$ (right edge) and $0 \le j < k_2$ (top edge), set
 \begin{align*}
 A_R[j] &= \bigl(x_0 - j a_1,\; y_0 + j a_1(s + t)\bigr), &
 B_R[j] &= A_R[j] + (0,\; s a_1), \\
 A_T[j] &= \bigl(x_1 - j a_2(s + t),\; y_1 - j a_2\bigr), &
 B_T[j] &= A_T[j] + (-s a_2,\; 0).
 \end{align*}
-Form the centrally symmetric $(2k_1 + 2k_2)$-point sets
-\[
-A_{k_1,k_2}(s) = A_R \cup A_T \cup (-A_R) \cup (-A_T), \qquad
-B_{k_1,k_2}(s) = B_R \cup B_T \cup (-B_R) \cup (-B_T).
-\]
+Define $A_{k_1,k_2}(s) = A_R \cup A_T \cup (-A_R) \cup (-A_T)$ and $B_{k_1,k_2}(s) = B_R \cup B_T \cup (-B_R) \cup (-B_T)$.
 
 \paragraph{Step 1: Exact four-direction projection bijections.}
-Let $p_1(x,y) = x$, $p_2(x,y) = y$, $p_3(x,y) = tx + y$, and $p_4(x,y) = -x + ty$. Using $k_1 a_1 = a_2 t$ and $k_2 a_2 = a_1 t$, we verify explicit bijections between $A_{k_1,k_2}(s)$ and $B_{k_1,k_2}(s)$ along all four directions (and their central negatives automatically match by oddness of $p_i$):
+Let $p_1(x,y) = x$, $p_2(x,y) = y$, $p_3(x,y) = tx + y$, and $p_4(x,y) = -x + ty$. Using $k_1 a_1 = a_2 t$ and $k_2 a_2 = a_1 t$, we pair $A_{k_1,k_2}(s)$ bijectively with $B_{k_1,k_2}(s)$ along all four directions (central negatives pair automatically by oddness):
 \begin{itemize}
-\item \emph{Along $v_1 = (1,0)$:} Clearly $p_1(A_R[j]) = p_1(B_R[j])$ for $0 \le j < k_1$. On the top edge, since $2 x_1 = k_2 a_2(s+t) - k_1 a_1 = k_2 a_2(s+t) - a_2 t$, for every $0 \le j < k_2$,
-\begin{align*}
-p_1(A_T[j]) + p_1(B_T[k_2 - 1 - j])
-&= 2 x_1 - s a_2 - (k_2 - 1) a_2(s + t) \\
-&= k_2 a_2(s + t) - a_2 t - s a_2 - (k_2 - 1)a_2(s + t) = 0,
-\end{align*}
-so $p_1(A_T[j]) = p_1(-B_T[k_2 - 1 - j])$.
-\item \emph{Along $v_2 = (0,1)$:} Clearly $p_2(A_T[j]) = p_2(B_T[j])$ for $0 \le j < k_2$. On the right edge, since $2 y_0 = -k_1 a_1(s+t) + k_2 a_2 = -k_1 a_1(s+t) + a_1 t$, for every $0 \le j < k_1$,
+\item \emph{Along $v_1 = (1,0)$:} $p_1(A_R[j]) = p_1(B_R[j])$ for $0 \le j < k_1$, and since $2x_1 = k_2 a_2(s+t) - a_2 t$,
 \[
-p_2(A_R[j]) + p_2(B_R[k_1 - 1 - j])
-= 2 y_0 + s a_1 + (k_1 - 1)a_1(s + t) = 0,
+p_1(A_T[j]) + p_1(B_T[k_2 - 1 - j]) = 2x_1 - s a_2 - (k_2 - 1)a_2(s+t) = 0,
 \]
-so $p_2(A_R[j]) = p_2(-B_R[k_1 - 1 - j])$.
-\item \emph{Along $v_3 = (t, 1)$:} For $0 \le j \le k_1 - 2$, $A_R[j+1] - B_R[j] = (-a_1, a_1 t)$, which is orthogonal to $v_3$, so $p_3(B_R[j]) = p_3(A_R[j+1])$. Similarly $A_T[0] - B_R[k_1 - 1] = (-a_1, a_1 t)$, giving $p_3(B_R[k_1 - 1]) = p_3(A_T[0])$. For the initial corner $A_R[0]$ and $B_T[0]$,
+so $p_1(A_T[j]) = p_1(-B_T[k_2 - 1 - j])$ for $0 \le j < k_2$.
+\item \emph{Along $v_2 = (0,1)$:} $p_2(A_T[j]) = p_2(B_T[j])$ for $0 \le j < k_2$, and since $2y_0 = -k_1 a_1(s+t) + a_1 t$, $p_2(A_R[j]) + p_2(B_R[k_1 - 1 - j]) = 0$, giving $p_2(A_R[j]) = p_2(-B_R[k_1 - 1 - j])$ for $0 \le j < k_1$.
+\item \emph{Along $v_3 = (t, 1)$:} Since $A_R[j+1] - B_R[j] = A_T[0] - B_R[k_1 - 1] = (-a_1, a_1 t) \perp v_3$, we have $p_3(B_R[j]) = p_3(A_R[j+1])$ ($0 \le j \le k_1 - 2$) and $p_3(B_R[k_1 - 1]) = p_3(A_T[0])$. Moreover,
 \begin{align*}
 p_3(A_R[0]) - p_3(B_T[0]) &= t(x_0 - x_1 + s a_2) + (y_0 - y_1) \\
-&= t(k_1 a_1 + s a_2) - k_1 a_1(s + t) = s(a_2 t - k_1 a_1) = 0.
+&= t(k_1 a_1 + s a_2) - k_1 a_1(s + t) = s(a_2 t - k_1 a_1) = 0,
 \end{align*}
-Finally, for $0 \le j \le k_2 - 2$, since $p_3(A_T[0]) + p_3(B_T[k_2 - 1]) = (2t x_1 + 2 y_1) - s a_2 t - (k_2 - 1)a_2(t(s+t) + 1) = a_2(t(s+t)+1)$, we obtain
+and since $p_3(A_T[0]) + p_3(B_T[k_2 - 1]) = a_2(t(s+t) + 1)$, for $0 \le j \le k_2 - 2$ we have
 \begin{align*}
 p_3(A_T[j+1]) + p_3(B_T[k_2 - 1 - j]) &= p_3(A_T[0]) + p_3(B_T[k_2 - 1]) \\
-&\quad - a_2\bigl(t(s+t)+1\bigr) = 0,
+&\quad - a_2\bigl(t(s+t) + 1\bigr) = 0,
 \end{align*}
-so $p_3(A_T[j+1]) = p_3(-B_T[k_2 - 1 - j])$. Together with central negation, these four pairings exhaust $A_{k_1,k_2}(s)$ and $B_{k_1,k_2}(s)$ bijectively.
-\item \emph{Along $v_4 = (-1, t)$:} By the exact $90^\circ$ dual computation:
-\begin{align*}
-p_4(B_T[j]) &= p_4(A_T[j+1]) && (0 \le j \le k_2 - 2), \\
-p_4(B_T[k_2 - 1]) &= p_4(-A_R[0]), \\
-p_4(A_T[0]) &= p_4(-B_R[0]), \\
-p_4(A_R[j+1]) &= p_4(-B_R[k_1 - 1 - j]) && (0 \le j \le k_1 - 2).
-\end{align*}
-Indeed, $A_T[j+1] - B_T[j] = (-a_2 t, -a_2) \perp v_4$, $(-A_R[0]) - B_T[k_2 - 1] = (-a_2 t, -a_2) \perp v_4$, $p_4(A_T[0]) + p_4(B_R[0]) = -(x_1 + x_0) + t(y_1 + y_0 + s a_1) = -k_2 a_2(s+t) + t(k_2 a_2 + s a_1) = s(a_1 t - k_2 a_2) = 0$, and $p_4(A_R[j+1]) + p_4(B_R[k_1 - 1 - j]) = 0$.
+giving $p_3(A_T[j+1]) = p_3(-B_T[k_2 - 1 - j])$.
+\item \emph{Along $v_4 = (-1, t)$:} Dually, $A_T[j+1] - B_T[j] = (-A_R[0]) - B_T[k_2 - 1] = (-a_2 t, -a_2) \perp v_4$ gives $p_4(B_T[j]) = p_4(A_T[j+1])$ ($0 \le j \le k_2 - 2$) and $p_4(B_T[k_2 - 1]) = p_4(-A_R[0])$; also $p_4(A_T[0]) + p_4(B_R[0]) = s(a_1 t - k_2 a_2) = 0$ and $p_4(A_R[j+1]) + p_4(B_R[k_1 - 1 - j]) = 0$ ($0 \le j \le k_1 - 2$).
 \end{itemize}
 
-\paragraph{Step 2: Rotated-rectangle separation and exact ratio $\rho(t, s)$.}
-Define the orthogonal edge normals $n_R = (s + t, 1)$ and $n_T = (-1, s + t)$ and the scale factors
+\paragraph{Step 2: Rotated-rectangle separation, aspect ratio, and angular continuum.}
+Let $n_R = (s + t, 1)$, $n_T = (-1, s + t)$, $L_R = \frac{t a_1}{2}((s + t)^2 + 1)$, and $L_T = \frac{t a_2}{2}((s + t)^2 + 1)$. Since $\|n_R\|_2 = \|n_T\|_2$, the separating rotated rectangle $\{|\langle n_R, p \rangle| \le L_R,\; |\langle n_T, p \rangle| \le L_T\}$ has exact aspect ratio $L_R / L_T = a_1 / a_2 = \sqrt{k_2 / k_1}$ (for $\chi = 5$, $(2,2)$ yields a $1:1$ square with $|A| = 8$, whereas $(1,4)$ yields a $2:1$ rectangle with $|A| = 10$, proving metric and combinatorial non-equivalence). In normalized coordinates
 \[
-L_R = \frac{t a_1}{2}\bigl((s + t)^2 + 1\bigr), \qquad L_T = \frac{t a_2}{2}\bigl((s + t)^2 + 1\bigr),
+\bigl(u(p), v(p)\bigr) = \left(\frac{\langle n_R, p \rangle}{L_R},\; \frac{\langle n_T, p \rangle}{L_T}\right),
 \]
-together with the normalized rotated-rectangle coordinates
-\[
-\bigl(u(p), v(p)\bigr) = \left(\frac{\langle n_R, p \rangle}{L_R},\; \frac{\langle n_T, p \rangle}{L_T}\right).
-\]
-Since $(-a_1, a_1(s+t)) \perp n_R$ and $(-a_2(s+t), -a_2) \perp n_T$, direct substitution using $k_1 a_1 = a_2 t$ and $k_2 a_2 = a_1 t$ yields
+direct substitution using $k_1 a_1 = a_2 t$ and $k_2 a_2 = a_1 t$ yields
 \begin{align*}
 \bigl(u(A_R[j]), v(A_R[j])\bigr) &= \left(1,\; -1 + \frac{2j}{k_1}\right) && (0 \le j < k_1), \\
 \bigl(u(A_T[j]), v(A_T[j])\bigr) &= \left(1 - \frac{2j}{k_2},\; 1\right) && (0 \le j < k_2), \\
 \bigl(u(B_R[j]), v(B_R[j])\bigr) &= \left(\rho(t, s),\; -1 + \frac{2j + \sigma(t,s)}{k_1}\right) && (0 \le j < k_1), \\
 \bigl(u(B_T[j]), v(B_T[j])\bigr) &= \left(1 - \frac{2j + \sigma(t,s)}{k_2},\; \rho(t, s)\right) && (0 \le j < k_2),
 \end{align*}
-where
-\[
-\rho(t, s) = 1 + \frac{2s}{t\bigl((s + t)^2 + 1\bigr)} > 1, \qquad
-\sigma(t, s) = \frac{2s(s + t)}{(s + t)^2 + 1} \in (0, 2).
-\]
-Notice that for every $0 \le j < k_1$, $-1 + 2j/k_1 \in [-1, 1 - 2/k_1] \subset [-1, 1]$, and similarly $1 - 2j/k_2 \in [-1 + 2/k_2, 1] \subset [-1, 1]$; thus all $2k_1 + 2k_2$ points of $A_{k_1,k_2}(s)$ are pairwise distinct and satisfy $\max(|u|, |v|) = 1$. Meanwhile, since $0 < \sigma(t,s) < 2$, every point of $B_{k_1,k_2}(s)$ satisfies $|v(B_R[j])| < 1 < \rho(t, s)$ and $|u(B_T[j])| < 1 < \rho(t, s)$, so all $2k_1 + 2k_2$ points of $B_{k_1,k_2}(s)$ are pairwise distinct, disjoint from $A_{k_1,k_2}(s)$, and satisfy $\max(|u|, |v|) = \rho(t, s) > 1$.
+where $\rho(t, s) = 1 + \frac{2s}{t((s + t)^2 + 1)} > 1$ and $\sigma(t, s) = \frac{2s(s + t)}{(s + t)^2 + 1} \in (0, 2)$. Hence all $2k_1 + 2k_2$ points of $A_{k_1,k_2}(s)$ are distinct with $\max(|u|,|v|) = 1$, while all $2k_1 + 2k_2$ points of $B_{k_1,k_2}(s)$ are distinct, disjoint from $A_{k_1,k_2}(s)$, and satisfy $\max(|u|,|v|) = \rho(t, s) > 1$. Setting $s = \cot\phi - t$ for $\phi \in (0, \arctan(1/t))$ gives $(\cot^2\phi + 1)^{-1} = \sin^2\phi$ and $\rho(t, \cot\phi - t) = 1 + \frac{2}{t}\sin\phi\cos\phi - 2\sin^2\phi = \cos(2\phi) + t^{-1}\sin(2\phi)$, proving part~(a).
 
-Setting $s = \cot\phi - t > 0$ for $\phi \in (0, \arctan(1/t))$ makes $s + t = \cot\phi$, so $n_R$ is parallel to $(\cos\phi, \sin\phi)$ and $n_T$ is parallel to $(-\sin\phi, \cos\phi)$. Using $(\cot^2\phi + 1)^{-1} = \sin^2\phi$, we obtain
+\paragraph{Step 3: Maximization, disjointness, $L^1$ lower bound, and sharp $L_{2r}$ iff.}
+Since $\frac{\partial\rho}{\partial s} = \frac{2(1 + t^2 - s^2)}{t((s+t)^2+1)^2}$, $\rho(t,s)$ is uniquely maximized on $(0,\infty)$ at $s^* = \sqrt{\chi}$ (where $\cot\phi^* = t + \sqrt{\chi}$, so $\tan\phi^* = \sqrt{\chi} - t = \tau$), giving $(s^*+t)^2 + 1 = 2\sqrt{\chi}(\sqrt{\chi}+t)$, $\rho^*(\chi) = \sqrt{\chi/(\chi-1)}$, and $\sigma(t, s^*) = 1$. Thus at $s = s^*$,
 \[
-\rho(t, \cot\phi - t) = 1 + \frac{2\sin^2\phi(\cot\phi - t)}{t}
-= 1 + \frac{2}{t}\sin\phi\cos\phi - 2\sin^2\phi = \cos(2\phi) + \frac{1}{t}\sin(2\phi).
+\bigl(u(B_R[j]), v(B_R[j])\bigr) = \left(\rho^*,\; -1 + \frac{2j + 1}{k_1}\right), \qquad
+\bigl(u(B_T[j]), v(B_T[j])\bigr) = \left(1 - \frac{2j + 1}{k_2},\; \rho^*\right).
 \]
-When $k_1 = k_2 = 2$ ($t = 2$, $L_R = L_T$), the separating rectangle is a rotated square $S(\phi)$ and $\rho_2(\phi) = \cos(2\phi) + \frac{1}{2}\sin(2\phi)$, proving the first half of Theorem~\ref{thm:angular}.
-
-\paragraph{Step 3: Exact maximization, disjointness, and $L^1$ / $L_{2r}$ bounds.}
-Differentiating $\rho(t, s)$ with respect to $s$ gives
+Hence the minimum $L_\infty$ distance in $(u,v)$-coordinates among all $4(k_1 + k_2)$ points is at least $\min(1/k_1, 1/k_2)$. Setting $R_* = (1 + \rho^*)/2$ and $\delta_* = (\rho^* - 1)/2$, we have
 \[
-\frac{\partial \rho}{\partial s}(t, s) = \frac{2\bigl(1 + t^2 - s^2\bigr)}{t\bigl((s + t)^2 + 1\bigr)^2},
+2\delta_* = \sqrt{1 + \frac{1}{k_1 k_2}} - 1
+= \frac{1}{k_1 k_2\bigl(\sqrt{1 + (k_1 k_2)^{-1}} + 1\bigr)}
+< \frac{1}{2 k_1 k_2} < \min\!\left(\frac{1}{k_1}, \frac{1}{k_2}\right).
 \]
-which vanishes uniquely on $(0, \infty)$ at $s^* = \sqrt{1 + t^2} = \sqrt{\chi}$ (corresponding to $\cot\phi^* = t + \sqrt{1+t^2}$, i.e., $\phi^* = \frac{1}{2}\arctan(1/t)$). At $s = s^*$, we have $(s^* + t)^2 + 1 = 2\sqrt{\chi}(\sqrt{\chi} + t)$, whence
-\[
-\rho^*(\chi) = 1 + \frac{2\sqrt{\chi}}{2t\sqrt{\chi}(\sqrt{\chi} + t)} = 1 + \frac{\sqrt{\chi} - t}{t} = \frac{\sqrt{\chi}}{t} = \sqrt{\frac{\chi}{\chi - 1}}, \qquad
-\sigma(t, s^*) = \frac{2\sqrt{\chi}(\sqrt{\chi} + t)}{2\sqrt{\chi}(\sqrt{\chi} + t)} = 1.
-\]
-Thus, in normalized $(u, v)$-coordinates at $s = s^*$, the points of $B_R[j]$ sit at $(\rho^*, -1 + (2j+1)/k_1)$ and the points of $B_T[j]$ sit at $(1 - (2j+1)/k_2, \rho^*)$. Consequently, the minimum $L_\infty$ distance in $(u, v)$-coordinates between any two distinct points of $A_{k_1,k_2}(s^*) \cup B_{k_1,k_2}(s^*)$ is at least $\min(1/k_1, 1/k_2)$. On the other hand, setting $R_* = (1 + \rho^*)/2$ and $\delta_* = (\rho^* - 1)/2$, we have
-\[
-2\delta_* = \rho^* - 1 = \sqrt{1 + \frac{1}{k_1 k_2}} - 1
-= \frac{1}{k_1 k_2 \Bigl(\sqrt{1 + \frac{1}{k_1 k_2}} + 1\Bigr)}
-< \frac{1}{2 k_1 k_2} < \min\!\left(\frac{1}{k_1}, \frac{1}{k_2}\right)
-\]
-for every $(k_1, k_2) \in \N^2$. Therefore the $4(k_1 + k_2)$ open boxes $(u(p), v(p)) + (-\delta_*, \delta_*)^2$ are pairwise disjoint, lie inside $[-R_*, R_*]^2$ for $p \in A_{k_1,k_2}(s^*)$, and are disjoint from $[-R_*, R_*]^2$ for $p \in B_{k_1,k_2}(s^*)$. Applying Lemma~\ref{lem:transavg} to the preimage rectangle $K^* = \{\max(|u|,|v|) \le R_*\}$ and $\Omega_* = \{\max(|u|,|v|) < \delta_*\}$ gives both the measurable non-uniqueness set $E^*$ and the $GL_2(\R)$-invariant relative $L^1$ lower bound
+Therefore the $4(k_1 + k_2)$ open boxes $(u(p), v(p)) + (-\delta_*, \delta_*)^2$ are pairwise disjoint and separated by $[-R_*, R_*]^2$. Lemma~\ref{lem:transavg} and Lemma~\ref{lem:cr} give the measurable non-uniqueness set $E^*$ and the $GL_2(\R)$-invariant lower bound
 \[
 \frac{\Leb(\Omega_*)}{\Leb(K^*)} = \left(\frac{\delta_*}{R_*}\right)^2
-= \left(\frac{\rho^* - 1}{\rho^* + 1}\right)^2
 = \left(\frac{\sqrt{\chi} - \sqrt{\chi - 1}}{\sqrt{\chi} + \sqrt{\chi - 1}}\right)^2
-= \left(\sqrt{\chi} - \sqrt{\chi - 1}\right)^4.
+= \left(\sqrt{\chi} - \sqrt{\chi - 1}\right)^4 = \tau^4.
 \]
-For $\chi = 5$, $(\sqrt{5} - 2)^4 = (9 - 4\sqrt{5})^2 = 161 - 72\sqrt{5} \approx 0.00310562$, completing Theorem~\ref{thm:angular}. For smooth $L_{2r}$ bodies $\{u^{2r} + v^{2r} \le C\}$, we have $u^{2r} + v^{2r} \le 2$ on $A_{k_1,k_2}(s^*)$ and $u^{2r} + v^{2r} \ge (\rho^*)^{2r} = (\chi/(\chi-1))^r$ on $B_{k_1,k_2}(s^*)$, giving strict separation whenever $r > \ln 2 / \ln(\chi/(\chi - 1))$. Lemma~\ref{lem:cr} transfers all conclusions to any $V$ with ordered cross-ratio $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$, completing parts~(a) and~(b) of Theorem~\ref{thm:universal}.
+For the sharp $L_{2r}$ threshold, on $A_{k_1,k_2}(s^*)$ the maximum of $u^{2r} + v^{2r}$ is $2$ (attained at the four corners $(\pm 1, \pm 1)$). On $B_{k_1,k_2}(s^*)$, the larger coordinate in absolute value is identically $\rho^*$, while the smaller coordinate ranges over $\{-1 + (2j+1)/k_1 : 0 \le j < k_1\}$ and $\{1 - (2j+1)/k_2 : 0 \le j < k_2\}$. The minimum absolute value over $\{-1 + (2j+1)/k : 0 \le j < k\}$ is $0$ when $k$ is odd (at $j = (k-1)/2$) and $1/k$ when $k$ is even (at $j = k/2 - 1$ and $k/2$). Therefore
+\[
+\min_{b \in B_{k_1,k_2}(s^*)} \bigl(u(b)^{2r} + v(b)^{2r}\bigr)
+= (\rho^*)^{2r} + \delta_{k_1,k_2}^{2r}
+= \left(\frac{\chi}{\chi - 1}\right)^r + \delta_{k_1,k_2}^{2r},
+\]
+so $\{u^{2r} + v^{2r} \le C\}$ separates a dilation of $(A_{k_1,k_2}(s^*), B_{k_1,k_2}(s^*))$ if and only if $(\chi/(\chi - 1))^r + \delta_{k_1,k_2}^{2r} > 2$, proving part~(b).
 
-\paragraph{Step 4: Infinite integer specialization ($k_1 = k_2 = k$, $s = k$).}
-When $k_1 = k_2 = k \in \N$, we have $t = k$ and $a_1 = a_2 = \sqrt{k}$. Setting $s = k$ and multiplying every point of $A_{k,k}(k), B_{k,k}(k)$ by $2/\sqrt{k}$ produces the integer coordinates
+\paragraph{Step 4: Exact matching $L^1$ upper bound for $k_1 = k_2 = k$.}
+When $k_1 = k_2 = k$, we have $L_R = L_T$, so $K^*$ is a rotated square $S(\phi^*)$ which maps to $[-1, 1]^2$ (area $4$) in normalized orthogonal coordinates $(u, v)$ aligned with its edges. Because $\phi^* = \frac{1}{2}\arctan(1/k)$ bisects $(0, \arctan(1/k))$, the four unit normals of $V(k)$ sit at angles $-\phi^*, +\phi^*, \frac{\pi}{2} - \phi^*, \frac{\pi}{2} + \phi^*$ in the $(u, v)$-frame. For any $R \in [1, 1 + \tau]$, the symmetric $V(k)$-additive octagon (by Proposition~\ref{prop:positive}(b)) is
+\begin{align*}
+E_R &= \{(u, v) \in \R^2 : |u| + \tau |v| \le R \text{ and } |v| + \tau |u| \le R\} \\
+&= \{(u, v) \in \R^2 : \max(|u|, |v|) + \tau \min(|u|, |v|) \le R\}.
+\end{align*}
+By $8$-fold dihedral symmetry, restrict to the octant $0 \le v \le u$, where $[-1, 1]^2$ has area $1/2$ and $E_R$ is cut by $u + \tau v \le R$. The lines $u = 1$ and $u + \tau v = R$ intersect at $v_0 = (R - 1)/\tau \in [0, 1]$, and $u + \tau v = R$ meets the diagonal $u = v$ at $R/(1 + \tau) \le 1$. Thus:
+\begin{itemize}
+\item $E_R \setminus [-1, 1]^2$ in the octant is the right triangle with vertices $(1, 0)$, $(R, 0)$, $(1, v_0)$, of area $\frac{1}{2}(R - 1) v_0 = \frac{(R - 1)^2}{2\tau}$;
+\item $[-1, 1]^2 \setminus E_R$ in the octant is the triangle with vertices $(1, v_0)$, $(1, 1)$, $(R/(1+\tau), R/(1+\tau))$, of base $1 - v_0 = \frac{1 + \tau - R}{\tau}$ and height $1 - \frac{R}{1 + \tau} = \frac{1 + \tau - R}{1 + \tau}$, hence area $\frac{(1 + \tau - R)^2}{2\tau(1 + \tau)}$.
+\end{itemize}
+Dividing the sum of both areas by the octant area $1/2$ gives the exact relative $L^1$ error
+\[
+\frac{\Leb(S(\phi^*) \triangle E_R)}{\Leb(S(\phi^*))}
+= \frac{(R - 1)^2}{\tau} + \frac{(1 + \tau - R)^2}{\tau(1 + \tau)}.
+\]
+This strictly convex quadratic in $R$ has derivative $\frac{2}{\tau(1+\tau)}[(2+\tau)R - 2(1+\tau)]$, vanishing uniquely at $R_{\mathrm{opt}} = \frac{2(\tau + 1)}{\tau + 2} \in (1, 1 + \tau)$, where the minimum value simplifies to
+\[
+\frac{\Leb(S(\phi^*) \triangle E_{R_{\mathrm{opt}}})}{\Leb(S(\phi^*))} = \frac{\tau}{\tau + 2}.
+\]
+At $\chi = 5$ ($\tau = \sqrt{5} - 2$), $\tau/(\tau + 2) = (\sqrt{5} - 2)/\sqrt{5} = 1 - 2/\sqrt{5}$, proving part~(c). (Smooth non-polygonal $V_4$-additive sets can tighten the upper bound slightly further: numerical evaluation of $\{|x|^8 + |y|^8 + 5^{-4}(|2x+y|^8 + |-x+2y|^8) \le C\}$ yields relative error $\approx 0.0945$.)
+
+\paragraph{Step 5: Infinite integer lattice specialization ($k_1 = k_2 = k$, $s = k$).}
+Setting $k_1 = k_2 = k \in \N$, $s = k$, and multiplying every point of $A_{k,k}(k), B_{k,k}(k)$ by $2/\sqrt{k}$ produces the integer coordinates
 \begin{align*}
 A_R^{(k)}[j] &= \bigl(k(2k + 1) - 2j,\; -k(2k - 1) + 4kj\bigr), &
 B_R^{(k)}[j] &= A_R^{(k)}[j] + (0, 2k), \\
 A_T^{(k)}[j] &= \bigl(k(2k - 1) - 4kj,\; k(2k + 1) - 2j\bigr), &
 B_T^{(k)}[j] &= A_T^{(k)}[j] + (-2k, 0),
 \end{align*}
-for $0 \le j \le k - 1$, together with their central negatives. With $n_R = (2k, 1)$ and $n_T = (-1, 2k)$, direct expansion gives $2k x + y = k(4k^2 + 1)$ and $-x + 2k y = (-k + 2j)(4k^2 + 1)$ on $A_R^{(k)}[j]$, while $2k x + y = k(4k^2 + 3)$ and $-x + 2k y = (-k + 2j)(4k^2 + 1) + 4k^2$ on $B_R^{(k)}[j]$; since $|-k + 2j| \le k$ and $|(-k + 2j)(4k^2+1) + 4k^2| \le k(4k^2 + 3)$ for all $0 \le j \le k - 1$, we obtain $\max(|2kx+y|, |-x+2ky|) = k(4k^2 + 1)$ on all $4k$ points of $A_k$ and $k(4k^2 + 3)$ on all $4k$ points of $B_k$. (For $k = 2$, every coordinate is even, and dividing by $2$ recovers the primitive $8+8$ pair of Theorem~\ref{thm:main1}.) Lemma~\ref{lem:switching} completes part~(c).
+for $0 \le j \le k - 1$, plus their central negatives. Direct expansion gives $2k x + y = k(4k^2 + 1)$ and $-x + 2k y = (-k + 2j)(4k^2 + 1)$ on $A_R^{(k)}[j]$, and $2k x + y = k(4k^2 + 3)$ and $-x + 2k y = (-k + 2j)(4k^2 + 1) + 4k^2$ on $B_R^{(k)}[j]$, whence $\max(|2kx+y|, |-x+2ky|) = k(4k^2 + 1)$ on $A_k$ and $k(4k^2 + 3)$ on $B_k$. (For $k = 2$, dividing every even coordinate by $2$ recovers Theorem~\ref{thm:main1}.) Lemma~\ref{lem:switching} completes part~(d).
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{Parameters of the universal rectangular zigzag family (Theorem~\ref{thm:universal}) at the optimal separation $s^* = \sqrt{\chi}$ across representative integer cross-ratios $\chi = 1 + k_1 k_2$. Quadruples with $\chi \ge 5$ are Gardner and McMullen uniqueness sets for planar convex bodies.}
+\caption{Exact invariants of Theorem~\ref{thm:universal} at optimal $s^* = \sqrt{\chi}$ across representative integer cross-ratios $\chi = 1 + k_1 k_2$. The column $2r_{\min}$ gives the exact sharp minimum even $L_{2r}$ exponent separating $(A_{k_1,k_2}(s^*), B_{k_1,k_2}(s^*))$; for square cases ($k_1 = k_2$), the matching octagon upper bound $\tau/(\tau + 2)$ is also listed.}
 \label{tab:universal}
 \smallskip
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ccccccc@{}}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}cccccccc@{}}
 \toprule
-$\chi$ & $(k_1, k_2)$ & $|A| = |B|$ & $\rho^*(\chi) = \sqrt{\chi/(\chi-1)}$ & Min.\ $2r_{\min}$ & $L^1$ bound $(\sqrt{\chi}-\sqrt{\chi-1})^4$ & GM unique? \\
+$\chi$ & $(k_1, k_2)$ & $|A|$ & $\rho^*(\chi)$ & Sharp $2r_{\min}$ & Lower $L^1$ ($\tau^4$) & Upper $L^1$ ($\frac{\tau}{\tau+2}$) & GM unique? \\
 \midrule
-$2$  & $(1,1)$ & $4$  & $\sqrt{2} \approx 1.414214$       & $4$  & $17 - 12\sqrt{2} \approx 0.029437$ & No \\
-$3$  & $(1,2)$ & $6$  & $\sqrt{3/2} \approx 1.224745$     & $4$  & $49 - 20\sqrt{6} \approx 0.010205$ & No \\
-$4$  & $(1,3)$ & $8$  & $2/\sqrt{3} \approx 1.154701$     & $6$  & $97 - 56\sqrt{3} \approx 0.005155$ & No \\
-$5$  & $(2,2)$ & $8$  & $\sqrt{5}/2 \approx 1.118034$     & $8$  & $161 - 72\sqrt{5} \approx 0.003106$ & Yes \\
-$5$  & $(1,4)$ & $10$ & $\sqrt{5}/2 \approx 1.118034$     & $8$  & $161 - 72\sqrt{5} \approx 0.003106$ & Yes \\
-$6$  & $(1,5)$ & $12$ & $\sqrt{6/5} \approx 1.095445$     & $8$  & $241 - 44\sqrt{30} \approx 0.002075$ & Yes \\
-$7$  & $(2,3)$ & $10$ & $\sqrt{7/6} \approx 1.080123$     & $10$ & $337 - 52\sqrt{42} \approx 0.001484$ & Yes \\
-$10$ & $(3,3)$ & $12$ & $\sqrt{10}/3 \approx 1.054093$    & $14$ & $721 - 228\sqrt{10} \approx 0.000693$ & Yes \\
+$2$  & $(1,1)$ & $4$  & $\sqrt{2} \approx 1.4142$     & $4$  & $0.029437$ & $0.171573$ & No \\
+$3$  & $(1,2)$ & $6$  & $\sqrt{3/2} \approx 1.2247$   & $4$  & $0.010205$ & (rect.)    & No \\
+$4$  & $(1,3)$ & $8$  & $2/\sqrt{3} \approx 1.1547$   & $6$  & $0.005155$ & (rect.)    & No \\
+$5$  & $(2,2)$ & $8$  & $\sqrt{5}/2 \approx 1.1180$   & $8$  & $0.003106$ & $0.105573$ & Yes \\
+$5$  & $(1,4)$ & $10$ & $\sqrt{5}/2 \approx 1.1180$   & $8$  & $0.003106$ & (rect.)    & Yes \\
+$6$  & $(1,5)$ & $12$ & $\sqrt{6/5} \approx 1.0954$   & $8$  & $0.002075$ & (rect.)    & Yes \\
+$7$  & $(2,3)$ & $10$ & $\sqrt{7/6} \approx 1.0801$   & $10$ & $0.001484$ & (rect.)    & Yes \\
+$10$ & $(3,3)$ & $12$ & $\sqrt{10}/3 \approx 1.0541$  & $14$ & $0.000693$ & $0.075049$ & Yes \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:universal} summarizes the explicit invariants of Theorem~\ref{thm:universal} across representative cross-ratios. Notably, for $\chi = 5$ ($V_4$), $(k_1, k_2) = (2,2)$ and $(1,4)$ yield two distinct non-equivalent switching families ($8+8$ square and $10+10$ rectangle) achieving the same optimal separation $\sqrt{5}/2$.
+Table~\ref{tab:universal} summarizes these invariants across representative cross-ratios. Notably, at $\chi = 2$ our lower and upper $L^1$ bounds lie within a factor of $5.83$, while as $\chi \to \infty$ the lower bound decays as $\tau^4 \sim \frac{1}{16}\chi^{-2}$ and the octagon upper bound decays as $\tau/(\tau+2) \sim \frac{1}{4}\chi^{-1/2}$.
 
 \section{Higher-Dimensional Lifting and Positive Contrast}
 
-\begin{proof}[Proof of Theorem~\ref{thm:highdim}]
-Embed the $8+8$ planar switching pair $(A, B)$ of Theorem~\ref{thm:main1} into $\R^d$ as
-\[
-\widetilde{A} = \{(a_1, a_2, 0, \dots, 0) : (a_1, a_2) \in A\}, \qquad
-\widetilde{B} = \{(b_1, b_2, 0, \dots, 0) : (b_1, b_2) \in B\}.
-\]
-For the four planar normals in $V_{4,d}$, the projections of $\widetilde{A}$ and $\widetilde{B}$ agree with those of $A$ and $B$, hence coincide as multisets. For each coordinate normal $e_j$ ($3 \le j \le d$), $\langle p, e_j \rangle = 0$ for all $p \in \widetilde{A} \cup \widetilde{B}$, so the projection multisets again coincide trivially. Thus $(\widetilde{A}, \widetilde{B})$ is a balanced switching pair for $V_{4,d}$.
+\begin{proof}[Proof of Corollary~\ref{cor:highdim}]
+Embed $(A, B)$ of Theorem~\ref{thm:main1} into $\R^d$ as $\widetilde{A} = A \times \{0\}^{d-2}$ and $\widetilde{B} = B \times \{0\}^{d-2}$. Along the four planar normals in $V_{4,d}$, the projections agree with $A$ and $B$; along each $e_j$ ($3 \le j \le d$), every point projects to $0$, so $(\widetilde{A}, \widetilde{B})$ is $V_{4,d}$-balanced.
 
-For the product prism $K_0 \times [-1,1]^{d-2}$, take the open box $\widetilde{\Omega} = \Omega_1 \times (-1,1)^{d-2}$, whose volume is $(4/17) \cdot 2^{d-2} = 2^d / 17$. The sixteen translates $p + \widetilde{\Omega}$ ($p \in \widetilde{A} \cup \widetilde{B}$) are pairwise disjoint because their planar projections $p' + \Omega_1$ are already pairwise disjoint, and they satisfy $\widetilde{A} + \widetilde{\Omega} \subset K_0 \times [-1,1]^{d-2}$ and $(\widetilde{B} + \widetilde{\Omega}) \cap (K_0 \times [-1,1]^{d-2}) = \emptyset$. Lemma~\ref{lem:transavg} gives $\Vol_d((K_0 \times [-1,1]^{d-2}) \triangle E) \ge 2^d/17$.
+For $K_0 \times [-1,1]^{d-2}$, take $\widetilde{\Omega} = \Omega_1 \times (-1,1)^{d-2}$, of volume $(4/17) \cdot 2^{d-2} = 2^d / 17$; its sixteen translates by $\widetilde{A} \cup \widetilde{B}$ are pairwise disjoint because their planar projections are disjoint, so Lemma~\ref{lem:transavg} gives $\Vol_d((K_0 \times [-1,1]^{d-2}) \triangle E) \ge 2^d/17$.
 
-For the real-analytic strictly convex body $K_d$, let $\varepsilon = 1/8$ and define the open region $\Omega_{1/8} = \{(t_1, t_2) \in \R^2 : \max(|4t_1 + t_2|, |-t_1 + 4t_2|) < 1/8\}$, of planar area $(2 \cdot \frac{1}{8})^2 / 17 = 1/272$, and $\widehat{\Omega}_d = \Omega_{1/8} \times (-\eta_d, \eta_d)^{d-2}$ (with $\widehat{\Omega}_2 = \Omega_{1/8}$). Exact rational arithmetic gives
+For $K_d$, set $\varepsilon = 1/8$, $\Omega_{1/8} = \{(t_1, t_2) : \max(|4t_1+t_2|, |-t_1+4t_2|) < 1/8\}$ (area $1/272$), and $\widehat{\Omega}_d = \Omega_{1/8} \times (-\eta_d, \eta_d)^{d-2}$ (with $\widehat{\Omega}_2 = \Omega_{1/8}$). Exact rational arithmetic gives
 \begin{align*}
 2\left(17 + \frac{1}{8}\right)^8 = 2 \cdot \frac{137^8}{8^8}
 &= \frac{248{,}195{,}780{,}012{,}453{,}562}{16{,}777{,}216} < 14{,}793{,}626{,}067, \\
 \left(19 - \frac{1}{8}\right)^8 + \left(8 - \frac{1}{8}\right)^8 = \frac{151^8 + 63^8}{8^8}
-&= \frac{270{,}529{,}127{,}518{,}079{,}426}{16{,}777{,}216} > 16{,}124{,}796{,}504.
+&= \frac{270{,}529{,}127{,}518{,}079{,}426}{16{,}777{,}216} > 16{,}124{,}796{,}504,
 \end{align*}
-Hence the inner margin satisfies $15 \cdot 10^9 - 2(17 + 1/8)^8 > 2 \cdot 10^8$. For any $a \in \widetilde{A}$ and $t \in \widehat{\Omega}_d$, we have $(d - 2)\eta_d^8 = 2 \cdot 10^8$ (for $d \ge 3$) and therefore
-\[
-\bigl(4(a_1+t_1) + (a_2+t_2)\bigr)^8 + \bigl(-(a_1+t_1) + 4(a_2+t_2)\bigr)^8 + \sum_{j=3}^d t_j^8
-< 2\left(17 + \frac{1}{8}\right)^8 + 2 \cdot 10^8 < 15 \cdot 10^9,
-\]
-so $\widetilde{A} + \widehat{\Omega}_d \subset K_d$. For any $b \in \widetilde{B}$ and $t \in \widehat{\Omega}_d$, dropping the nonnegative terms $\sum_{j=3}^d t_j^8$ gives
-\[
-\bigl(4(b_1+t_1) + (b_2+t_2)\bigr)^8 + \bigl(-(b_1+t_1) + 4(b_2+t_2)\bigr)^8 + \sum_{j=3}^d t_j^8
-> \left(19 - \frac{1}{8}\right)^8 + \left(8 - \frac{1}{8}\right)^8 > 15 \cdot 10^9,
-\]
-so $(\widetilde{B} + \widehat{\Omega}_d) \cap K_d = \emptyset$. Since $2\varepsilon = 1/4 < 8$, the sixteen translates $p + \widehat{\Omega}_d$ are pairwise disjoint, and Lemma~\ref{lem:transavg} gives $\Vol_d(K_d \triangle E) \ge \Vol_d(\widehat{\Omega}_d) = \frac{1}{272}(2\eta_d)^{d-2}$.
+leaving inner margin $15 \cdot 10^9 - 2(17 + 1/8)^8 > 2 \cdot 10^8$. For $a \in \widetilde{A}$ and $t \in \widehat{\Omega}_d$, $(d-2)\eta_d^8 = 2 \cdot 10^8$ (for $d \ge 3$) gives $\widetilde{A} + \widehat{\Omega}_d \subset K_d$; for $b \in \widetilde{B}$ and $t \in \widehat{\Omega}_d$, dropping $\sum_{j=3}^d t_j^8 \ge 0$ gives $(\widetilde{B} + \widehat{\Omega}_d) \cap K_d = \emptyset$. Since $2\varepsilon = 1/4 < 8$, the sixteen translates $p + \widehat{\Omega}_d$ are pairwise disjoint, and Lemma~\ref{lem:transavg} yields $\Vol_d(K_d \triangle E) \ge \frac{1}{272}(2\eta_d)^{d-2}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:positive}]
-For part~(a), by translation invariance it suffices to consider a centered ellipse $E = \{x \in \R^2 : Q(x) \le 1\}$, where $Q(x) = a x_1^2 + 2b x_1 x_2 + c x_2^2$ is positive definite. For any three pairwise non-parallel vectors $v_1, v_2, v_3 \in \R^2 \setminus \{0\}$, the three quadratic forms $\langle x, v_1 \rangle^2$, $\langle x, v_2 \rangle^2$, and $\langle x, v_3 \rangle^2$ are linearly independent and hence span the three-dimensional space of binary quadratic forms. Writing $Q(x) = \sum_{j=1}^3 c_j \langle x, v_j \rangle^2$, we obtain $E = \{x \in \R^2 : (1 - c_1 \langle x, v_1 \rangle^2) + (-c_2 \langle x, v_2 \rangle^2) + (-c_3 \langle x, v_3 \rangle^2) \ge 0\}$. Explicitly for $v_1 = (1,0)$, $v_2 = (0,1)$, and $v_3 = (2,1)$, $Q(x) = (a - 2b)x_1^2 + (c - \frac{b}{2})x_2^2 + \frac{b}{2}(2x_1 + x_2)^2$.
+For part~(a), by translation invariance consider a centered ellipse $\{Q(x) \le 1\}$ with $Q(x) = a x_1^2 + 2b x_1 x_2 + c x_2^2$. By the Vandermonde argument in Theorem~\ref{thm:barriers}(a) for $d = 2$, any three pairwise non-parallel vectors $v_1, v_2, v_3$ yield linearly independent squares $\langle x, v_j \rangle^2$ spanning all binary quadratic forms, so $Q(x) = \sum_{j=1}^3 c_j \langle x, v_j \rangle^2$ (explicitly for $V_4$, $Q(x) = (a - 2b)x_1^2 + (c - \frac{b}{2})x_2^2 + \frac{b}{2}(2x_1 + x_2)^2$) and $\{Q \le 1\} = \{(1 - c_1\langle x,v_1\rangle^2) + (-c_2\langle x,v_2\rangle^2) + (-c_3\langle x,v_3\rangle^2) \ge 0\}$.
 
-For part~(b), a convex polygon with facet normals in $V_4 \cup (-V_4)$ has the form $P = \bigcap_{j=1}^4 \{x \in \R^2 : \langle x, v_j \rangle \in [c_j, d_j]\}$. Choosing $f_j(t) = 0$ for $t \in [c_j, d_j]$ and $f_j(t) = -1$ for $t \notin [c_j, d_j]$ gives $\sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0 \iff x \in P$.
+For part~(b), every convex polygon whose facet normals lie in $V_4 \cup (-V_4)$ is an intersection $P = \bigcap_{j=1}^4 \{x \in \R^2 : c_j \le \langle x, v_j \rangle \le d_j\}$ with extended real bounds $c_j \in [-\infty, \infty)$ and $d_j \in (-\infty, \infty]$ (setting $c_j = -\infty$ or $d_j = +\infty$ when only one sign of $\pm v_j$ appears). Choosing $f_j(t) = 0$ on $[c_j, d_j] \cap \R$ and $f_j(t) = -1$ otherwise gives $\sum_{j=1}^4 f_j(\langle x, v_j \rangle) \ge 0 \iff x \in P$.
 
-For part~(c), the orientations $\phi = 0$ and $\phi = \arctan(1/2)$ are covered by part~(b) using two ridge functions (along $(v_1, v_2)$ and $(v_3, v_4)$, respectively). For $\phi = \pi/4$, the rotated square is $S(\pi/4) = \{|x| + |y| \le \sqrt{2}\} = \{(\sqrt{2} - |x|) + (-|y|) \ge 0\}$, and for $\phi = \pi/4 + \arctan(1/2)$, $S(\phi) = \{|2x+y| + |-x+2y| \le \sqrt{10}\} = \{(\sqrt{10} - |2x+y|) + (-|-x+2y|) \ge 0\}$.
+For part~(c), $\phi = 0$ and $\phi = \arctan(1/2)$ follow from part~(b) using two ridge functions; for $\phi = \pi/4$, $S(\pi/4) = \{(\sqrt{2} - |x|) + (-|y|) \ge 0\}$; and for $\phi = \pi/4 + \arctan(1/2)$, $S(\phi) = \{(\sqrt{10} - |2x+y|) + (-|-x+2y|) \ge 0\}$.
 \end{proof}
 
 \section{Machine-Checked Verification and Open Problems}
 
-All algebraic identities, exact integer and rational inequalities, high-precision bounds, and core non-additivity theorems in this paper have been independently verified across five complementary layers in the public MIT-licensed repository:
+All algebraic identities, exact rational bounds, high-precision checks, and core non-additivity theorems in this paper are independently machine-verified in the public MIT-licensed companion repository:
 \begin{center}
 \url{https://github.com/lluiseriksson/daurat-gardner-ridge-nonadditivity}
 \end{center}
+The mathematical proofs above are completely self-contained and do not logically rely on external software; the repository provides five independent corroboration layers:
 \begin{enumerate}
-\item \emph{Exact zero-float verification} (\texttt{verify/verify\_zero\_float.py}): verified AST-pure with tuple $(0, 0, 0)$ (zero floating-point literals, zero \texttt{float()} calls, and zero floating-point module imports). Checks the $8+8$ integer pair, all four projection bijections, the rotated-square and $L_{2r}$ bounds, the $24$-term hollow-loop factorization $Q(x,y)$, the rational $\varepsilon = 1/8$ margins for Theorem~\ref{thm:highdim}, all twelve symbolic bijection identities and normalized coordinates of Theorem~\ref{thm:universal}, and the infinite integer family $k \ge 1$ both symbolically and concretely for $k = 1, \dots, 12$.
-\item \emph{High-precision arithmetic} (\texttt{verify/hp\_check.py}): 60-digit \texttt{mpmath} checks of all trigonometric identities, optimal separation peaks $\sqrt{\chi/(\chi-1)}$, disjointness gaps, and scale-invariant $L^1$ lower bounds across $\chi \in \{2, 3, 4, 5, 6, 7, 10, 17, 26\}$.
-\item \emph{Adversarial test suite} (\texttt{tests/test\_verify.py}): \texttt{pytest -W error} suite with negative controls confirming that the four aligned square orientations and disks are $V_4$-additive, that perturbing a single coordinate breaks X-ray balance, and that $L_6$ fails to separate the $8+8$ integer pair while $L_8$ separates it.
-\item \emph{Lean 4.36.0 formalization} (\texttt{lean/DauratGardner/Basic.lean}): an \texttt{Init}-only formalization built with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and verified axiom footprint contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (without even \texttt{Classical.choice}). It formally proves Lemma~\ref{lem:switching} over arbitrary ordered additive commutative groups, Theorem~\ref{thm:main1}(a) for both $K_0$ and $K^{(8)}$, the universally quantified infinite integer family Theorem~\ref{thm:universal}(c) for all $k \ge 1$, and Proposition~\ref{prop:positive}(c) together with disk additivity.
-\item \emph{Continuous integration:} all layers run automatically on GitHub Actions.
+\item \emph{Exact zero-float verification} (\texttt{verify/verify\_zero\_float.py}): verified AST-pure with tuple $(0, 0, 0)$ (zero float literals, zero \texttt{float()} calls, zero floating-point imports). Checks Theorems~\ref{thm:main1}, \ref{thm:barriers}, \ref{thm:quant}, and~\ref{thm:universal}, Corollary~\ref{cor:highdim}, the sharp $2r_{\min}$ thresholds of Table~\ref{tab:universal}, the octagon bound $R_{\mathrm{opt}} = 2(\tau+1)/(\tau+2)$, and the infinite integer family symbolically and for $k = 1, \dots, 12$.
+\item \emph{High-precision arithmetic} (\texttt{verify/hp\_check.py}): 60-digit \texttt{mpmath} checks of all trigonometric identities, optimal peaks, disjointness inequalities, and two-sided $L^1$ bounds across $\chi \in \{2, 3, 4, 5, 6, 7, 10, 17, 26\}$.
+\item \emph{Adversarial test suite} (\texttt{tests/test\_verify.py}): \texttt{pytest -W error} tests with negative controls confirming that aligned squares and disks are $V_4$-additive, $L_6$ fails to separate $(A, B)$, single-point perturbation breaks balance, and $t = 1$ admits a $4+4$ $90^\circ$-symmetric octagon pair.
+\item \emph{Lean 4.36.0 formalization} (\texttt{lean/DauratGardner/Basic.lean}): \texttt{Init}-only formalization built with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and verified axiom footprint strictly within $\{\texttt{propext}, \texttt{Quot.sound}\}$ (not even \texttt{Classical.choice}). It formally proves Lemma~\ref{lem:switching}, Theorem~\ref{thm:main1}(a) for $K_0$ and $K^{(8)}$, Theorem~\ref{thm:barriers}(a) on $(A, B)$ and Theorem~\ref{thm:barriers}(b) for all integer $t \ge 2$, the universally quantified infinite integer family Theorem~\ref{thm:universal}(d) for all $k \ge 1$, and Proposition~\ref{prop:positive}(c) and disk additivity.
+\item \emph{Continuous integration:} all layers execute automatically on GitHub Actions.
 \end{enumerate}
 
-Our results naturally raise two sharp open questions:
+Our results leave three sharp open problems:
 \begin{itemize}
-\item \emph{General finite direction sets:} Theorem~\ref{thm:universal} covers all four-direction sets with ordered cross-ratio $\chi \in \Z_{\ge 2} \cup \{1 + 1/m : m \in \N\}$. Does every four-direction set in $\R^2$ (including non-integer rational cross-ratios outside $\{1+1/m\}$ such as $\chi = 5/2$, as well as irrational cross-ratios), and indeed every finite set $V \subset \R^2 \setminus \{0\}$ of $m$ directions, admit a planar convex body that is not $V$-additive?
-\item \emph{Exact angular classification of rotated squares for $V_4$:} Theorem~\ref{thm:angular} proves that $S(\phi)$ is non-$V_4$-additive for all $\phi \in (0, \arctan(1/2))$, whereas Proposition~\ref{prop:positive}(c) proves $V_4$-additivity at the four aligned angles $\phi \in \{0, \arctan(1/2), \pi/4, \pi/4 + \arctan(1/2)\}$. Are rotated squares $S(\phi)$ with angle $\phi \in (\arctan(1/2), \pi/2) \setminus \{\pi/4, \pi/4 + \arctan(1/2)\}$ also non-$V_4$-additive, or do some non-aligned orientations in the wider angular sector admit a four-ridge representation?
+\item \emph{General cross-ratios and arbitrary finite direction sets:} Does every four-direction set in $\R^2$ (including non-integer rational cross-ratios outside $\{1+1/m\}$ such as $\chi = 5/2$, as well as irrational cross-ratios), and indeed every finite set $V \subset \R^2 \setminus \{0\}$ of $m$ directions, admit a non-$V$-additive planar convex body?
+\item \emph{Exact angular classification of rotated squares for $V_4$:} Theorem~\ref{thm:universal}(a) proves $S(\phi)$ is non-$V_4$-additive for $\phi \in (0, \arctan(1/2))$, while Proposition~\ref{prop:positive}(c) proves $V_4$-additivity at $\phi \in \{0, \arctan(1/2), \pi/4, \pi/4 + \arctan(1/2)\}$. Are rotated squares with $\phi \in (\arctan(1/2), \pi/2) \setminus \{\pi/4, \pi/4 + \arctan(1/2)\}$ also non-$V_4$-additive, or do some orientations in the wider sector admit a four-ridge representation?
+\item \emph{Sharp asymptotic $L^1$ exponent as $\chi \to \infty$:} Theorem~\ref{thm:universal}(c) traps the optimal relative $L^1$ distance from $S(\phi^*)$ to measurable $V(k)$-additive sets between $\tau^4 \sim \frac{1}{16}\chi^{-2}$ and $\tau/(\tau + 2) \sim \frac{1}{4}\chi^{-1/2}$. What is the exact asymptotic decay rate $\chi^{-\alpha}$ as $\chi \to \infty$?
 \end{itemize}
 
 \begin{thebibliography}{9}
